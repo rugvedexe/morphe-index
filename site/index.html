@@ -665,16 +665,13 @@
       <nav class="nav-list" id="sideNav">
         <button class="nav-btn active" data-tab="apps"><span class="material-symbols-rounded">apps</span>Apps<span class="nav-count" id="ncApps">—</span></button>
         <button class="nav-btn" data-tab="bundles"><span class="material-symbols-rounded">inventory_2</span>Bundles<span class="nav-count" id="ncBundles">—</span></button>
-        <button class="nav-btn" data-tab="universal"><span class="material-symbols-rounded">public</span>Universal<span class="nav-count" id="ncUniv">—</span></button>
-        <button class="nav-btn" data-tab="whatsnew"><span class="material-symbols-rounded">new_releases</span>Updates<span class="nav-count" id="ncNew">—</span></button>
         <button class="nav-btn" data-tab="saved"><span class="material-symbols-rounded">bookmark</span>Saved<span class="nav-count" id="ncSaved">0</span></button>
       </nav>
 
-      <div class="kpi-grid">
+      <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr);">
         <div class="kpi"><strong id="kApps">—</strong><span>Apps</span></div>
         <div class="kpi"><strong id="kPatches">—</strong><span>Patches</span></div>
         <div class="kpi"><strong id="kRepos">—</strong><span>Bundles</span></div>
-        <div class="kpi"><strong id="kUniv">—</strong><span>Universal</span></div>
       </div>
 
       <div class="side-footer">
@@ -721,8 +718,6 @@
         <div class="tablet-tabs" id="tabletNav">
           <button class="pill-btn primary" data-tab="apps"><span class="material-symbols-rounded">apps</span>Apps</button>
           <button class="pill-btn" data-tab="bundles"><span class="material-symbols-rounded">inventory_2</span>Bundles</button>
-          <button class="pill-btn" data-tab="universal"><span class="material-symbols-rounded">public</span>Universal</button>
-          <button class="pill-btn" data-tab="whatsnew"><span class="material-symbols-rounded">new_releases</span>Updates</button>
           <button class="pill-btn" data-tab="saved"><span class="material-symbols-rounded">bookmark</span>Saved</button>
         </div>
       </header>
@@ -733,7 +728,6 @@
           <div class="m-kpi"><strong id="mkApps">—</strong><span>Apps</span></div>
           <div class="m-kpi"><strong id="mkPatches">—</strong><span>Patches</span></div>
           <div class="m-kpi"><strong id="mkRepos">—</strong><span>Bundles</span></div>
-          <div class="m-kpi"><strong id="mkUniv">—</strong><span>Universal</span></div>
         </div>
 
         <div class="section-bar">
@@ -775,11 +769,9 @@
   </div>
 
   <!-- MOBILE FLOATING BOTTOM PILL NAV -->
-  <nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation">
+  <nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation" style="grid-template-columns: repeat(3, 1fr);">
     <button class="b-tab active" data-tab="apps"><span class="material-symbols-rounded">apps</span>Apps</button>
     <button class="b-tab" data-tab="bundles"><span class="material-symbols-rounded">inventory_2</span>Bundles</button>
-    <button class="b-tab" data-tab="universal"><span class="material-symbols-rounded">public</span>Univ.</button>
-    <button class="b-tab" data-tab="whatsnew"><span class="material-symbols-rounded">new_releases</span>New</button>
     <button class="b-tab" data-tab="saved"><span class="material-symbols-rounded">bookmark</span>Saved</button>
   </nav>
 
@@ -813,8 +805,6 @@
     const state = {
       apps: [],
       repos: [],
-      universal: [],
-      recent: [],
       saved: new Set(JSON.parse(localStorage.getItem("ma_saved") || "[]")),
       tab: "apps",
       sort: "patches",
@@ -936,13 +926,12 @@
     }
 
     function setTab(tab, skipHash = false) {
-      if (!["apps", "bundles", "universal", "whatsnew", "saved"].includes(tab)) tab = "apps";
+      if (!["apps", "bundles", "saved"].includes(tab)) tab = "apps";
       state.tab = tab;
       state.limit = 60;
       document.querySelectorAll("#sideNav .nav-btn, #bottomNav .b-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll("#tabletNav .pill-btn").forEach((b) => b.classList.toggle("primary", b.dataset.tab === tab));
       if (!skipHash) syncHash();
-      if (tab === "whatsnew" && !state.recent.length) loadFullChangelogIfNeeded();
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1005,18 +994,6 @@
       return `intent:#Intent;action=app.morphe.manager.action.DOWNLOAD_ORIGINAL_APK;category=android.intent.category.DEFAULT;${params};end`;
     }
 
-    async function loadFullChangelogIfNeeded() {
-      if (state.fullLoaded) return;
-      try {
-        const r = await fetch("./data.json", { cache: "no-store" });
-        const data = r.ok ? await r.json() : await (await fetch(FALLBACK_URL)).json();
-        state.recent = (data.recentSources || []).map((r) => ({ ...r, _blob: `${r.repo || ""} ${r.latestChanges?.title || ""}`.toLowerCase() }));
-        state.fullLoaded = true;
-        $("ncNew").textContent = fmt(state.recent.length);
-        if (state.tab === "whatsnew") render();
-      } catch {}
-    }
-
     const ISO_DATE_RE = /\d{4}-\d{2}-\d{2}/;
     function extractIsoDate(obj) {
       const d = obj?.date || "";
@@ -1045,20 +1022,18 @@
 
     async function load() {
       const pendingApp = readInitialHash();
-      let data, srcLabel = "Local";
+      let data = null;
       const candidates = [
-        ["./apps-lite.json", "Lite"],
-        ["./data.json", "Local"],
-        ["https://rugvedexe.github.io/morphe-archive/apps-lite.json", "Live"],
-        [FALLBACK_URL, "Live"]
+        "./apps-lite.json",
+        "./data.json",
+        "https://rugvedexe.github.io/morphe-archive/apps-lite.json",
+        FALLBACK_URL
       ];
-      for (const [url, label] of candidates) {
+      for (const url of candidates) {
         try {
           const r = await fetch(url, { cache: "no-store" });
           if (!r.ok) continue;
           data = await r.json();
-          srcLabel = label;
-          if (url.endsWith("data.json")) state.fullLoaded = true;
           break;
         } catch {}
       }
@@ -1080,17 +1055,12 @@
         const ts = iso ? (Date.parse(iso + "T00:00:00Z") || 0) : 0;
         return { ...r, _dt: iso, _ts: ts, _blob: `${r.repo || ""} ${r.host || ""}`.toLowerCase() };
       });
-      state.universal = (data.universalSources || []).map((u) => ({ ...u, _blob: `${u.repo || ""} ${(u.patches || []).map((p) => `${p.name} ${p.description || ""}`).join(" ")}`.toLowerCase() }));
-      state.recent = (data.recentSources || []).map((r) => ({ ...r, _blob: `${r.repo || ""} ${r.latestChanges?.title || ""}`.toLowerCase() }));
-
       animateCount(["kApps", "mkApps", "ncApps"], data.appCount || state.apps.length);
       animateCount(["kPatches", "mkPatches"], data.patchCount);
       animateCount(["kRepos", "mkRepos", "ncBundles"], data.repoCount || state.repos.length);
-      animateCount(["kUniv", "mkUniv", "ncUniv"], data.universalPatchCount || state.universal.length);
-      animateCount(["ncNew"], state.recent.length);
       $("ncSaved").textContent = fmt(state.saved.size);
-      $("freshSide").textContent = `${srcLabel} · ${data.generatedAt || "ready"}`;
-      $("freshMob").textContent = `${fmt(data.appCount || state.apps.length)} apps · ${srcLabel}`;
+      $("freshSide").textContent = data.generatedAt || "Updated";
+      $("freshMob").textContent = `${fmt(data.appCount || state.apps.length)} apps`;
       setTab(state.tab, true);
       if (state.sort && sortLabels[state.sort]) {
         $("sortLabel").textContent = sortLabels[state.sort];
@@ -1108,65 +1078,15 @@
       const titles = {
         apps: "Apps",
         bundles: "Bundles",
-        universal: "Universal",
-        whatsnew: "Updates",
         saved: "Saved"
       };
-      $("secTitle").textContent = titles[state.tab] || "Morphe Archive";
-      $("sortDropdown").style.display = ["apps", "bundles", "saved"].includes(state.tab) ? "block" : "none";
-      $("viewBtn").style.display = state.tab === "whatsnew" ? "none" : "inline-flex";
+      $("secTitle").textContent = titles[state.tab] || "Apps";
+      $("sortDropdown").style.display = "block";
+      $("viewBtn").style.display = "inline-flex";
       stage.classList.remove("stage-anim");
       void stage.offsetWidth;
       stage.classList.add("stage-anim");
-
-      if (state.tab === "whatsnew") {
-        stage.className = "feed";
-        const list = state.recent.filter((r) => !q || r._blob.includes(q));
-        const shown = list.slice(0, state.limit);
-        $("secMeta").textContent = `Showing ${fmt(shown.length)} of ${fmt(list.length)} latest releases`;
-        stage.innerHTML = shown.map((r) => {
-          const addUrl = r.addUrl || `https://morphe.software/add-source?github=${encodeURIComponent(r.repo || "")}`;
-          const items = (r.latestChanges?.items || []).slice(0, 6);
-          return `
-            <article class="feed-card">
-              <div class="feed-head">
-                ${repoAvatar(r.avatarUrl, r.repo)}
-                <div style="min-width:0;flex:1;">
-                  <div class="card-title">${esc(r.repo || "Bundle")}</div>
-                  <div class="card-pkg">${esc(r.latestChanges?.title || r.latestChanges?.date || "Latest release")}</div>
-                </div>
-                <a class="pill-btn primary" href="${esc(addUrl)}" target="_blank" rel="noopener"><span class="material-symbols-rounded">add</span>Add</a>
-              </div>
-              ${items.length ? `<ul class="feed-items">${items.map((it) => `<li><span class="material-symbols-rounded">chevron_right</span><span><strong>${esc(it.category || "Update")}:</strong> ${esc((it.text || "").replace(/\*\*/g, ""))}</span></li>`).join("")}</ul>` : ""}
-            </article>`;
-        }).join("") || `<div class="empty">No recent releases matched.</div>`;
-        $("moreWrap").style.display = list.length > state.limit ? "block" : "none";
-        return;
-      }
-
       stage.className = state.view === "list" ? "grid list" : "grid";
-
-      if (state.tab === "universal") {
-        const list = state.universal.filter((u) => !q || u._blob.includes(q));
-        const shown = list.slice(0, state.limit);
-        $("secMeta").textContent = `Showing ${fmt(shown.length)} of ${fmt(list.length)} universal bundles`;
-        stage.innerHTML = shown.map((u) => {
-          const addUrl = u.addUrl || `https://morphe.software/add-source?github=${encodeURIComponent(u.repo || "")}`;
-          const names = (u.patches || []).slice(0, 3).map((p) => p.name).join(", ");
-          return `
-            <a class="card" href="${esc(u.webUrl || addUrl)}" target="_blank" rel="noopener">
-              ${repoAvatar(u.avatarUrl, u.repo)}
-              <div class="card-body no-star">
-                <div class="card-title">${esc(u.repo || "Universal")}</div>
-                <div class="card-pkg">${esc(u.host || "github.com")}</div>
-                ${names ? `<div class="card-desc">${esc(names)}</div>` : ""}
-                <div class="badges"><span class="badge teal">${fmt((u.patches || []).length)} patches</span></div>
-              </div>
-            </a>`;
-        }).join("") || `<div class="empty">No universal bundles matched.</div>`;
-        $("moreWrap").style.display = list.length > state.limit ? "block" : "none";
-        return;
-      }
 
       if (state.tab === "bundles") {
         let list = state.repos.filter((r) => !q || r._blob.includes(q));
