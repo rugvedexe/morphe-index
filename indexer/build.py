@@ -203,20 +203,60 @@ def inspect_repo(meta: dict) -> dict | None:
             compat_iter = []
 
         for pkg_obj in compat_iter:
+            display_name = ""
+            icon_color = ""
+            icon_url = ""
+            vers: list[str] = []
             if isinstance(pkg_obj, str):
-                pkg, vers = pkg_obj.strip(), []
+                pkg = pkg_obj.strip()
             elif isinstance(pkg_obj, dict):
-                pkg = str(pkg_obj.get("name") or pkg_obj.get("packageName") or "").strip()
+                # Prefer real Android package ID over human display name
+                pkg = str(
+                    pkg_obj.get("packageName")
+                    or pkg_obj.get("package_name")
+                    or ""
+                ).strip()
+                raw_name = str(pkg_obj.get("name") or "").strip()
+                if not pkg:
+                    # Legacy format where "name" holds the package ID (contains dots, no spaces)
+                    if "." in raw_name and " " not in raw_name:
+                        pkg = raw_name
+                    else:
+                        continue
+                elif raw_name and raw_name != pkg:
+                    display_name = raw_name
+
+                icon_color = str(pkg_obj.get("appIconColor") or pkg_obj.get("iconColor") or "").strip()
+                icon_url = str(pkg_obj.get("iconUrl") or pkg_obj.get("appIconUrl") or "").strip()
+
                 raw_v = pkg_obj.get("versions") or []
-                vers = [str(v).strip() for v in raw_v if v and str(v).strip().lower() != "null"]
+                vers.extend(str(v).strip() for v in raw_v if v and str(v).strip().lower() != "null")
+                for tgt in (pkg_obj.get("targets") or []):
+                    if isinstance(tgt, dict):
+                        tv = str(tgt.get("version") or "").strip()
+                        if tv and tv.lower() != "null" and tv not in vers:
+                            vers.append(tv)
             else:
                 continue
             if not pkg:
                 continue
             entry = apps_map.setdefault(
                 pkg,
-                {"packageName": pkg, "patches": {}, "versions": set()},
+                {
+                    "packageName": pkg,
+                    "name": display_name,
+                    "iconColor": icon_color,
+                    "iconUrl": icon_url,
+                    "patches": {},
+                    "versions": set(),
+                },
             )
+            if not entry["name"] and display_name:
+                entry["name"] = display_name
+            if not entry["iconColor"] and icon_color:
+                entry["iconColor"] = icon_color
+            if not entry["iconUrl"] and icon_url:
+                entry["iconUrl"] = icon_url
             if p_name not in entry["patches"] or (not entry["patches"][p_name] and p_desc):
                 entry["patches"][p_name] = p_desc
             entry["versions"].update(vers)
@@ -342,18 +382,25 @@ def build_index(limit: int | None = None, discover: bool = False) -> dict:
             })
 
         for pkg, info in r["apps"].items():
+            fallback_name = pkg.split(".")[-1].replace("_", " ").replace("-", " ").title()
             target = merged_apps.setdefault(
                 pkg,
                 {
                     "packageName": pkg,
-                    "name": pkg.split(".")[-1].replace("_", " ").replace("-", " ").title(),
-                    "iconUrl": "",
-                    "iconColor": "",
+                    "name": info.get("name") or fallback_name,
+                    "iconUrl": info.get("iconUrl") or "",
+                    "iconColor": info.get("iconColor") or "",
                     "versions": set(),
                     "patches": {},
                     "sources": [],
                 },
             )
+            if info.get("name") and (not target["name"] or target["name"] == fallback_name):
+                target["name"] = info["name"]
+            if info.get("iconColor") and not target["iconColor"]:
+                target["iconColor"] = info["iconColor"]
+            if info.get("iconUrl") and not target["iconUrl"]:
+                target["iconUrl"] = info["iconUrl"]
             p_list = [{"name": k, "description": v} for k, v in sorted(info["patches"].items())]
             v_list = sorted(info["versions"], reverse=True)
             target["versions"].update(v_list)
@@ -387,7 +434,7 @@ def build_index(limit: int | None = None, discover: bool = False) -> dict:
             "sources": sorted(a["sources"], key=lambda s: -len(s["patches"])),
         })
 
-    new_icons = enrich_app_icons(apps_out, ICON_CACHE, ICON_MISSES, max_lookups=200)
+    new_icons = enrich_app_icons(apps_out, ICON_CACHE, ICON_MISSES, max_lookups=2500, workers=16)
     print(f"Resolved {new_icons} new app icons")
 
     recent_sources.sort(key=lambda r: r["latestChanges"].get("date", ""), reverse=True)
