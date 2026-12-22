@@ -1,0 +1,96 @@
+name: Sync Index & Deploy Pages
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      discover:
+        description: "Search GitHub for new Morphe patch repos"
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches: ["main"]
+    paths:
+      - "indexer/**"
+      - "data/**"
+      - ".github/workflows/sync.yml"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build index
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_DISCOVERY: ${{ (github.event_name == 'workflow_dispatch' && inputs.discover == true) && 'true' || 'false' }}
+        run: |
+          HOUR=$((10#$(date -u +%H)))
+          if [ "$(date -u +%u)" = "7" ] && [ "$HOUR" -lt 6 ]; then
+            export RUN_DISCOVERY=true
+          fi
+          python3 indexer/build.py
+          if [ -f site/index.html ]; then
+            cp site/index.html docs/index.html
+          fi
+
+      - name: Check output
+        run: |
+          python3 -c "
+          import json, pathlib, sys
+          d = json.loads(pathlib.Path('docs/data.json').read_text(encoding='utf-8'))
+          apps = int(d.get('appCount', 0))
+          print(f'Indexed {apps} apps across {d.get(\"repoCount\", 0)} repos')
+          if apps < 20:
+              sys.exit(f'Aborting deploy: appCount={apps}')
+          "
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Commit updated caches and source list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in data/sources.txt data/icon_cache.json data/icon_misses.json SOURCES.md; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync sources and icon cache [skip ci]"
+            git push origin main || (git pull --rebase --autostash -X theirs origin main && git push origin main)
+          fi
+
+  deploy:
+    needs: build
+    concurrency:
+      group: github-pages
+      cancel-in-progress: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

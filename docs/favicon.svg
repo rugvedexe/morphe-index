@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E5AA8"/>
+      <stop offset="55%" stop-color="#1280AC"/>
+      <stop offset="100%" stop-color="#00AFAE"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EAF6FA"/>
+    </linearGradient>
+    <linearGradient id="mgrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E5AA8"/>
+      <stop offset="100%" stop-color="#00AFAE"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="122" fill="url(#bg)"/>
+  <!-- Back archive stack cards -->
+  <rect x="136" y="76" width="240" height="56" rx="28" fill="#FFFFFF" fill-opacity="0.28"/>
+  <rect x="108" y="114" width="296" height="68" rx="30" fill="#FFFFFF" fill-opacity="0.52"/>
+  <!-- Front archive vault card -->
+  <rect x="82" y="156" width="348" height="278" rx="54" fill="url(#card)"/>
+  <!-- Bold rounded M monogram -->
+  <path d="M158 368 L158 232 L256 322 L354 232 L354 368"
+        fill="none"
+        stroke="url(#mgrad)"
+        stroke-width="48"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+  <!-- Subtle index bar dot accent -->
+  <rect x="220" y="388" width="72" height="14" rx="7" fill="#00AFAE" fill-opacity="0.45"/>
+</svg>

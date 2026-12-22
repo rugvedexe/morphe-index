@@ -1,0 +1,15 @@
+{
+  "name": "Morphe Archive",
+  "short_name": "Morphe Archive",
+  "description": "Android apps, patch bundles, and recent updates for Morphe Manager.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#12141a",
+  "theme_color": "#1E5AA8",
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
