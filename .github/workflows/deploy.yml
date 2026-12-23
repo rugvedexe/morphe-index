@@ -35,8 +35,10 @@ jobs:
           if [ -f site/index.html ]; then
             cp site/index.html docs/index.html
           fi
-          curl -fsSL "https://rugvedexe.github.io/morphe-archive/data.json" -o docs/data.json || true
-          curl -fsSL "https://rugvedexe.github.io/morphe-archive/apps-lite.json" -o docs/apps-lite.json || true
+          curl -fsSL "https://rugvedexe.github.io/morphe-index/data.json" -o docs/data.json || true
+          curl -fsSL "https://rugvedexe.github.io/morphe-index/apps-lite.json" -o docs/apps-lite.json || true
+          curl -fsSL "https://rugvedexe.github.io/morphe-index/health.json" -o docs/health.json || true
+          curl -fsSL "https://rugvedexe.github.io/morphe-index/feed.xml" -o docs/feed.xml || true
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

@@ -4,13 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#12141a" />
-  <title>Morphe Archive</title>
+  <title>Morphe Index</title>
   <meta name="description" content="Android apps, patch bundles, and recent updates for Morphe Manager." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Morphe Index Updates" href="./feed.xml" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Morphe Archive" />
+  <meta property="og:title" content="Morphe Index" />
   <meta property="og:description" content="Android apps, patch bundles, and recent updates for Morphe Manager." />
   <meta property="og:image" content="./icons/icon-512.png" />
   <meta name="twitter:card" content="summary" />
@@ -403,6 +404,215 @@
     .src-chev { font-size: 19px; color: var(--text-3); transition: transform 240ms var(--spring); }
     .src-box.expanded .src-chev { transform: rotate(180deg); color: var(--teal); }
 
+    /* Per-App All-Bundles Matrix Compare inside Inspector Drawer */
+    @media (min-width: 640px) {
+      .drawer { transition: transform 280ms var(--spring), width 280ms var(--spring); }
+      .drawer.wide { width: min(820px, 94vw); }
+    }
+    .drawer-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+      padding: 3px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .drawer-tabs button {
+      height: 36px; border: 0; border-radius: 999px; background: transparent; color: var(--text-3);
+      font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .drawer-tabs button.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); }
+
+    .mx-hint { font-size: 11px; color: var(--text-3); line-height: 1.3; }
+    .mx-filters {
+      display: flex; flex-wrap: nowrap; gap: 5px;
+      overflow-x: auto; scrollbar-width: none; padding-bottom: 1px;
+    }
+    .mx-filters::-webkit-scrollbar { display: none; }
+    .mx-chip {
+      height: 27px; padding: 0 10px; border-radius: 999px; flex-shrink: 0; white-space: nowrap;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
+      font: inherit; font-size: 11px; font-weight: 600; cursor: pointer;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .mx-chip.active { background: var(--accent-bg); color: var(--teal); border-color: color-mix(in srgb, var(--teal) 45%, transparent); }
+
+    .mx-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      overflow: auto;
+      max-height: 58dvh;
+      -webkit-overflow-scrolling: touch;
+    }
+    .mx-table {
+      width: max-content;
+      min-width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    .mx-table th, .mx-table td {
+      padding: 6px 7px;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+      border-right: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
+      font-size: 11.5px;
+      vertical-align: middle;
+    }
+    .mx-table th:last-child, .mx-table td:last-child { border-right: 0; }
+    .mx-table tr:last-child td { border-bottom: 0; }
+
+    /* Sticky top header row */
+    .mx-table thead th {
+      position: sticky; top: 0; z-index: 2;
+      background: var(--surface-3);
+      text-align: center;
+      min-width: 68px; max-width: 82px;
+      padding: 6px 4px;
+      vertical-align: bottom;
+    }
+    /* Sticky top-left corner cell */
+    .mx-table thead th:first-child {
+      position: sticky; left: 0; z-index: 4;
+      text-align: left;
+      min-width: 132px; max-width: 168px;
+      padding: 6px 8px;
+      background: var(--surface-3);
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.16);
+    }
+    /* Sticky left patch name column */
+    .mx-table tbody td:first-child {
+      position: sticky; left: 0; z-index: 1;
+      background: var(--surface);
+      min-width: 132px; max-width: 168px;
+      padding: 6px 8px;
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+    }
+    .mx-table tbody tr:hover td { background: color-mix(in srgb, var(--surface-3) 60%, var(--surface)); }
+    .mx-bundle-btn {
+      border: 0; background: transparent; color: var(--text); font: inherit;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      width: 100%; cursor: pointer; padding: 2px; border-radius: 8px;
+      transition: background 140ms ease;
+    }
+    .mx-bundle-btn:hover { background: var(--surface-2); }
+    .mx-bundle-btn .avatar { width: 22px; height: 22px; font-size: 9.5px; }
+    .mx-bundle-name {
+      font-size: 9.5px; font-weight: 700; line-height: 1.15;
+      max-width: 62px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .mx-bundle-count { font-size: 9px; font-family: var(--mono); color: var(--text-3); line-height: 1; }
+    .mx-add {
+      display: inline-block; margin-top: 2px; padding: 1px 6px; border-radius: 999px;
+      background: var(--accent-bg); color: var(--teal); font-size: 9px; font-weight: 700;
+      text-decoration: none;
+    }
+    .mx-cell { text-align: center; padding: 5px 4px !important; }
+    .mx-yes { color: var(--teal); font-size: 16px; }
+    .mx-no { color: var(--text-3); opacity: 0.28; font-size: 14px; }
+    .mx-patch-name {
+      display: block; font-weight: 600; font-size: 11.5px; line-height: 1.2;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .mx-patch-meta { display: block; font-size: 9.5px; font-family: var(--mono); color: var(--text-3); margin-top: 1px; }
+    .mx-patch-desc {
+      display: none; font-size: 10.5px; color: var(--text-2); margin-top: 3px; line-height: 1.3;
+    }
+    .mx-table tbody tr.open-desc .mx-patch-name { white-space: normal; }
+    .mx-table tbody tr.open-desc .mx-patch-desc { display: block; }
+    .mx-table tbody tr.mx-row-unique td { background: color-mix(in srgb, var(--warn) 6%, var(--surface)); }
+    .mx-table tbody tr.mx-row-shared td { background: color-mix(in srgb, var(--teal) 5%, var(--surface)); }
+    .mx-count-pill {
+      display: inline-block; padding: 0 5px; border-radius: 999px;
+      font-size: 9px; font-weight: 700; font-family: var(--mono); margin-top: 2px;
+      background: var(--surface-2); color: var(--text-3);
+    }
+    .mx-count-pill.unique { background: var(--warn-bg); color: var(--warn); }
+    .mx-count-pill.shared { background: var(--accent-bg); color: var(--teal); }
+    .mx-bundle-ver {
+      font-size: 8.5px; font-family: var(--mono); color: var(--teal); line-height: 1.1;
+      max-width: 66px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .mx-bundle-ver.old { color: var(--text-3); opacity: 0.72; }
+    .mx-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .mx-picker {
+      display: flex; flex-wrap: wrap; gap: 5px;
+      padding: 8px; border-radius: var(--r-md);
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .mx-pick-chip {
+      height: 25px; padding: 0 8px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
+      font: inherit; font-size: 10.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .mx-pick-chip.on { background: var(--accent-bg); color: var(--teal); border-color: color-mix(in srgb, var(--teal) 45%, transparent); }
+    .mx-pick-chip.stale { opacity: 0.7; }
+
+    /* Saved backup toolbar & subtle footer */
+    .saved-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-bottom: 14px; padding: 10px 12px;
+      border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border);
+    }
+    .saved-bar .pill-btn { height: 34px; font-size: 12px; padding: 0 11px; }
+    .site-footer {
+      margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 12px; color: var(--text-3);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .footer-links a, .footer-links button {
+      color: var(--text-2); text-decoration: none; font: inherit; font-size: 12px; font-weight: 600;
+      background: none; border: 0; padding: 0; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+      transition: color 150ms ease;
+    }
+    .footer-links a:hover, .footer-links button:hover { color: var(--teal); }
+    .match-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .match-chip {
+      font-size: 9.5px; font-weight: 600; padding: 1px 6px; border-radius: 6px;
+      background: color-mix(in srgb, var(--teal) 14%, transparent); color: var(--teal);
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .bundle-app-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 10px; border-radius: var(--r-md);
+      background: var(--surface-2); border: 1px solid var(--border);
+      cursor: pointer; text-align: left; width: 100%; color: inherit; font: inherit;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+    .bundle-app-row:hover { border-color: color-mix(in srgb, var(--teal) 50%, var(--border)); background: var(--surface-3); }
+    .bundle-app-row .app-icon { width: 34px; height: 34px; border-radius: 9px; font-size: 13px; }
+    .apk-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .apk-link {
+      height: 30px; padding: 0 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
+      font-size: 11.5px; font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px;
+      transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+    }
+    .apk-link:hover { border-color: var(--teal); color: var(--teal); background: var(--surface-3); }
+    .health-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .health-stat {
+      padding: 12px; border-radius: var(--r-md);
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .health-stat strong { display: block; font-size: 18px; font-weight: 800; font-family: var(--mono); }
+    .health-stat span { font-size: 11px; color: var(--text-3); }
+    @media (max-width: 639px) {
+      .grid:not(.list) .match-row { justify-content: center; }
+    }
+
+    @media (min-width: 640px) {
+      .mx-table th, .mx-table td { padding: 7px 10px; font-size: 12px; }
+      .mx-table thead th { min-width: 78px; max-width: 96px; }
+      .mx-table thead th:first-child,
+      .mx-table tbody td:first-child { min-width: 190px; max-width: 240px; padding: 7px 11px; }
+      .mx-bundle-btn .avatar { width: 26px; height: 26px; font-size: 10.5px; }
+      .mx-bundle-name { font-size: 10px; max-width: 76px; }
+      .mx-patch-name { font-size: 12px; }
+    }
+
     /* Custom Toast Pill */
     .toast {
       position: fixed; left: 50%; bottom: max(88px, calc(24px + env(safe-area-inset-bottom)));
@@ -462,6 +672,7 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
       padding: 14px; display: flex; gap: 12px; align-items: flex-start;
       color: inherit; text-decoration: none; cursor: pointer; min-width: 0;
+      content-visibility: auto; contain-intrinsic-size: 96px;
       transition: transform 200ms var(--spring), border-color 160ms ease, background 160ms ease;
     }
     [data-density="compact"] .card { padding: 10px 12px; border-radius: var(--r-md); }
@@ -509,6 +720,9 @@
     .badge.blue { background: var(--blue-bg); color: var(--blue); }
     .badge.teal { background: var(--accent-bg); color: var(--teal); }
     .badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .badge.ok { background: rgba(16, 185, 129, 0.14); color: #10b981; }
+    .badge.danger { background: rgba(239, 68, 68, 0.14); color: #ef4444; }
+    .badge.fork { background: var(--surface-3); color: var(--text-3); }
 
     .star-btn {
       position: absolute; top: 10px; right: 10px;
@@ -654,10 +868,10 @@
     <aside class="sidebar" aria-label="Primary navigation">
       <a class="brand" href="./">
         <div class="brand-icon" style="overflow:hidden;background:none;padding:0;">
-          <img src="./favicon.svg" alt="Morphe Archive" width="40" height="40" style="width:100%;height:100%;display:block;" />
+          <img src="./favicon.svg" alt="Morphe Index" width="40" height="40" style="width:100%;height:100%;display:block;" />
         </div>
         <div class="brand-text">
-          <strong>Morphe Archive</strong>
+          <strong>Morphe Index</strong>
           <small>Apps &amp; Bundles</small>
         </div>
       </a>
@@ -695,10 +909,10 @@
         <div class="topbar-row">
           <div class="mobile-brand">
             <div class="brand-icon" style="width:34px;height:34px;border-radius:10px;overflow:hidden;background:none;padding:0;">
-              <img src="./favicon.svg" alt="Morphe Archive" width="34" height="34" style="width:100%;height:100%;display:block;" />
+              <img src="./favicon.svg" alt="Morphe Index" width="34" height="34" style="width:100%;height:100%;display:block;" />
             </div>
             <div class="brand-text">
-              <strong>Morphe Archive</strong>
+              <strong>Morphe Index</strong>
               <small id="freshMob">Loading...</small>
             </div>
           </div>
@@ -756,6 +970,13 @@
           </div>
         </div>
 
+        <div class="saved-bar" id="savedBar" style="display:none;">
+          <button type="button" class="pill-btn primary" id="exportSavedBtn"><span class="material-symbols-rounded" style="font-size:16px;">download</span>Export JSON</button>
+          <button type="button" class="pill-btn" id="importSavedBtn"><span class="material-symbols-rounded" style="font-size:16px;">upload</span>Import JSON</button>
+          <button type="button" class="pill-btn" id="shareSavedBtn"><span class="material-symbols-rounded" style="font-size:16px;">link</span>Copy share link</button>
+          <input type="file" id="importSavedInput" accept="application/json,.json" hidden />
+        </div>
+
         <section id="stage" class="grid">
           <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
           <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
@@ -764,6 +985,15 @@
         <div class="more-wrap" id="moreWrap" style="display:none;">
           <button class="pill-btn" id="moreBtn"><span class="material-symbols-rounded">expand_more</span>Load more</button>
         </div>
+
+        <footer class="site-footer">
+          <div class="footer-links">
+            <a href="./feed.xml" target="_blank" rel="noopener"><span class="material-symbols-rounded" style="font-size:16px;">rss_feed</span>RSS Feed</a>
+            <a href="https://github.com/rugvedexe/morphe-index/issues/new?template=submit-bundle.yml" target="_blank" rel="noopener"><span class="material-symbols-rounded" style="font-size:16px;">add_circle</span>Submit a bundle</a>
+            <button type="button" id="healthBtn"><span class="material-symbols-rounded" style="font-size:16px;">monitor_heart</span><span id="healthFooterLbl">Index health</span></button>
+          </div>
+          <span style="font-family:var(--mono);font-size:11px;">Keys: / search · 1–3 tabs · Esc close</span>
+        </footer>
       </main>
     </div>
   </div>
@@ -798,7 +1028,7 @@
   </div>
 
   <script>
-    const FALLBACK_URL = "https://rugvedexe.github.io/morphe-archive/data.json";
+    const FALLBACK_URL = "https://rugvedexe.github.io/morphe-index/data.json";
     const THEMES = ["dark", "amoled", "light"];
     const THEME_ICONS = { dark: "dark_mode", amoled: "contrast", light: "light_mode" };
 
@@ -812,7 +1042,10 @@
       view: localStorage.getItem("ma_view") || "grid",
       density: localStorage.getItem("ma_density") || "comfortable",
       limit: 60,
-      drawerPkg: null
+      drawerPkg: null,
+      drawerView: "sources",
+      drawerBundle: null,
+      health: null
     };
 
     const $ = (id) => document.getElementById(id);
@@ -942,14 +1175,37 @@
       if (state.tab !== "apps") p.set("tab", state.tab);
       if (state.q.trim()) p.set("q", state.q.trim());
       if (state.sort !== "patches") p.set("sort", state.sort);
-      if (state.drawerPkg) p.set("app", state.drawerPkg);
+      if (state.drawerPkg) {
+        p.set("app", state.drawerPkg);
+        if (state.drawerView === "compare") p.set("view", "compare");
+      } else if (state.drawerBundle) {
+        p.set("bundle", state.drawerBundle);
+      }
       const next = p.toString() ? "#" + p.toString() : location.pathname + location.search;
       history.replaceState(null, "", next);
+      updatePageTitle();
+    }
+
+    function updatePageTitle() {
+      if (state.drawerPkg) {
+        const app = state.apps.find((a) => a.packageName === state.drawerPkg);
+        const label = app ? (app.name || app.packageName) : state.drawerPkg;
+        document.title = state.drawerView === "compare"
+          ? `Compare ${label} — Morphe Index`
+          : `${label} — Morphe Index`;
+        return;
+      }
+      if (state.drawerBundle) {
+        document.title = `${state.drawerBundle} — Morphe Index`;
+        return;
+      }
+      const tabNames = { apps: "Morphe Index", bundles: "Bundles — Morphe Index", saved: "Saved — Morphe Index" };
+      document.title = tabNames[state.tab] || "Morphe Index";
     }
 
     function readInitialHash() {
       const raw = location.hash.replace(/^#/, "");
-      if (!raw) return null;
+      if (!raw) return { app: null, view: "sources", bundle: null, sharedSaved: null };
       const p = new URLSearchParams(raw);
       if (p.get("tab")) state.tab = p.get("tab");
       if (p.get("sort")) state.sort = p.get("sort");
@@ -958,7 +1214,13 @@
         $("searchInput").value = state.q;
         $("clearSearch").classList.add("show");
       }
-      return p.get("app");
+      const sharedSaved = p.get("saved") ? p.get("saved").split(",").map((s) => s.trim()).filter(Boolean) : null;
+      return {
+        app: p.get("app"),
+        view: p.get("view") === "compare" ? "compare" : "sources",
+        bundle: p.get("bundle"),
+        sharedSaved
+      };
     }
 
     function resetFilters() {
@@ -1020,13 +1282,75 @@
       return (b._pc || b.patchCount || 0) - (a._pc || a.patchCount || 0);
     }
 
+    function classifyHealth(iso) {
+      if (!iso) return { status: "unknown", ageDays: null };
+      const ts = Date.parse(iso + "T00:00:00Z");
+      if (!ts) return { status: "unknown", ageDays: null };
+      const age = Math.max(0, Math.floor((Date.now() - ts) / 86400000));
+      if (age <= 30) return { status: "active", ageDays: age };
+      if (age <= 90) return { status: "idle", ageDays: age };
+      return { status: "stale", ageDays: age };
+    }
+
+    function healthBadgeHtml(status, forkOf, ageDays) {
+      const parts = [];
+      if (status === "active") parts.push(`<span class="badge ok" title="Updated ${ageDays ?? ""}d ago">Active</span>`);
+      else if (status === "idle") parts.push(`<span class="badge warn" title="Updated ${ageDays ?? ""}d ago">Idle</span>`);
+      else if (status === "stale") parts.push(`<span class="badge danger" title="Updated ${ageDays ?? ""}d ago">Stale</span>`);
+      if (forkOf) parts.push(`<span class="badge fork" title="Same patch list as ${esc(forkOf)}">Fork</span>`);
+      return parts.join("");
+    }
+
+    function timeAgo(isoOrText) {
+      if (!isoOrText) return "Updated";
+      const normalized = isoOrText.includes("T") ? isoOrText : isoOrText.replace(" UTC", "Z").replace(" ", "T");
+      const ts = Date.parse(normalized);
+      if (!ts) return isoOrText;
+      const mins = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+      if (mins < 2) return "Synced just now";
+      if (mins < 60) return `Synced ${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `Synced ${hrs}h ago`;
+      const days = Math.floor(hrs / 24);
+      return `Synced ${days}d ago`;
+    }
+
+    function computeAppForks(sources) {
+      const seen = new Map();
+      for (const s of sources) {
+        if (s.forkOf) continue;
+        const names = (s.patches || []).map((p) => p.name).filter(Boolean).sort();
+        if (names.length < 2) continue;
+        const sig = names.join("\n");
+        if (seen.has(sig)) s._localForkOf = seen.get(sig);
+        else seen.set(sig, s.repo);
+      }
+    }
+
+    function apkSearchLinks(app) {
+      const q = encodeURIComponent(app.packageName);
+      const qName = encodeURIComponent(app.name || app.packageName);
+      const latest = (app.versions || [])[0] || "";
+      const mirQ = encodeURIComponent(latest ? `${app.packageName} ${latest}` : app.packageName);
+      return [
+        { label: "APKMirror", url: `https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s=${mirQ}` },
+        { label: "APKPure", url: `https://apkpure.com/search?q=${q}` },
+        { label: "Uptodown", url: `https://en.uptodown.com/android/search/${qName}` }
+      ];
+    }
+
+    function saveBookmarks() {
+      localStorage.setItem("ma_saved", JSON.stringify([...state.saved]));
+      $("ncSaved").textContent = fmt(state.saved.size);
+    }
+
     async function load() {
-      const pendingApp = readInitialHash();
+      const init = readInitialHash();
       let data = null;
       const candidates = [
         "./apps-lite.json",
         "./data.json",
-        "https://rugvedexe.github.io/morphe-archive/apps-lite.json",
+        "https://rugvedexe.github.io/morphe-index/apps-lite.json",
         FALLBACK_URL
       ];
       for (const url of candidates) {
@@ -1039,34 +1363,103 @@
       }
       if (!data) throw new Error("Unable to load archive index");
 
-      state.apps = (data.apps || []).map((a) => {
-        const nd = newestDate(a.sources);
-        return {
-          ...a,
-          _pc: Math.max((a.patches || []).length, (a.patchDetails || []).length),
-          _sc: (a.sources || []).length,
-          _dt: nd.iso,
-          _ts: nd.ts,
-          _blob: [a.name, a.packageName, ...(a.patches || []), ...(a.sources || []).map((s) => `${s.repo} ${(s.patches || []).map((p) => `${p.name} ${p.description || ""}`).join(" ")}`)].join(" ").toLowerCase()
-        };
-      });
+      state.health = data.health || null;
+      if (!state.health) {
+        try {
+          const hr = await fetch("./health.json", { cache: "no-store" });
+          if (hr.ok) state.health = await hr.json();
+        } catch {}
+      }
+
+      const repoLookup = new Map();
       state.repos = (data.repos || []).map((r) => {
         const iso = extractIsoDate(r.latestChanges);
         const ts = iso ? (Date.parse(iso + "T00:00:00Z") || 0) : 0;
-        return { ...r, _dt: iso, _ts: ts, _blob: `${r.repo || ""} ${r.host || ""}`.toLowerCase() };
+        const h = r.health ? { status: r.health, ageDays: r.ageDays ?? null } : classifyHealth(iso);
+        const out = {
+          ...r,
+          _dt: iso,
+          _ts: ts,
+          _health: h.status,
+          _ageDays: h.ageDays,
+          _forkOf: r.forkOf || null,
+          _apps: [],
+          _blob: `${r.repo || ""} ${r.host || ""}`.toLowerCase()
+        };
+        repoLookup.set(out.repo, out);
+        return out;
       });
+
+      state.apps = (data.apps || []).map((a) => {
+        const sources = (a.sources || []).map((s) => {
+          const iso = extractIsoDate(s.latestChanges);
+          const h = s.health ? { status: s.health, ageDays: s.ageDays ?? null } : classifyHealth(iso);
+          return { ...s, _dt: iso, _health: h.status, _ageDays: h.ageDays };
+        });
+        computeAppForks(sources);
+        const nd = newestDate(sources);
+        const patchNames = (a.patches || []);
+        const out = {
+          ...a,
+          sources,
+          _pc: Math.max(patchNames.length, (a.patchDetails || []).length),
+          _sc: sources.length,
+          _dt: nd.iso,
+          _ts: nd.ts,
+          _blob: [a.name, a.packageName, ...patchNames, ...sources.map((s) => `${s.repo} ${(s.patches || []).map((p) => `${p.name} ${p.description || ""}`).join(" ")}`)].join(" ").toLowerCase()
+        };
+        for (const s of sources) {
+          const ro = repoLookup.get(s.repo);
+          if (ro) ro._apps.push(out);
+        }
+        return out;
+      });
+
+      if (!state.health) {
+        const counts = { active: 0, idle: 0, stale: 0, unknown: 0 };
+        state.repos.forEach((r) => (counts[r._health] = (counts[r._health] || 0) + 1));
+        state.health = {
+          generatedAt: data.generatedAt || "",
+          generatedIso: data.generatedIso || "",
+          totalScanned: state.repos.length,
+          activeCount: state.repos.length,
+          failedCount: 0,
+          prunedCount: 0,
+          duplicateForkCount: state.repos.filter((r) => r._forkOf).length,
+          statusCounts: counts
+        };
+      }
+
+      if (init.sharedSaved && init.sharedSaved.length) {
+        let added = 0;
+        init.sharedSaved.forEach((pkg) => {
+          if (!state.saved.has(pkg) && state.apps.some((a) => a.packageName === pkg)) {
+            state.saved.add(pkg);
+            added++;
+          }
+        });
+        if (added) {
+          saveBookmarks();
+          showToast(`Imported ${added} shared bookmark${added === 1 ? "" : "s"}`, "bookmark_added");
+        }
+      }
+
       animateCount(["kApps", "mkApps", "ncApps"], data.appCount || state.apps.length);
       animateCount(["kPatches", "mkPatches"], data.patchCount);
       animateCount(["kRepos", "mkRepos", "ncBundles"], data.repoCount || state.repos.length);
       $("ncSaved").textContent = fmt(state.saved.size);
-      $("freshSide").textContent = data.generatedAt || "Updated";
-      $("freshMob").textContent = `${fmt(data.appCount || state.apps.length)} apps`;
+      const rel = timeAgo(data.generatedIso || state.health?.generatedIso || data.generatedAt);
+      $("freshSide").textContent = rel;
+      $("freshSide").title = data.generatedAt || "";
+      $("freshMob").textContent = `${fmt(data.appCount || state.apps.length)} apps · ${rel.replace("Synced ", "")}`;
+      $("healthFooterLbl").textContent = rel;
       setTab(state.tab, true);
       if (state.sort && sortLabels[state.sort]) {
         $("sortLabel").textContent = sortLabels[state.sort];
         $("sortMenu").querySelectorAll(".dd-item").forEach((x) => x.classList.toggle("active", x.dataset.sort === state.sort));
       }
-      if (pendingApp) openDrawer(pendingApp);
+      if (init.app) openDrawer(init.app, init.view);
+      else if (init.bundle) openBundleDrawer(init.bundle);
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       }
@@ -1083,6 +1476,8 @@
       $("secTitle").textContent = titles[state.tab] || "Apps";
       $("sortDropdown").style.display = "block";
       $("viewBtn").style.display = "inline-flex";
+      $("savedBar").style.display = state.tab === "saved" ? "flex" : "none";
+      updatePageTitle();
       stage.classList.remove("stage-anim");
       void stage.offsetWidth;
       stage.classList.add("stage-anim");
@@ -1097,22 +1492,23 @@
         const shown = list.slice(0, state.limit);
         $("secMeta").textContent = `Showing ${fmt(shown.length)} of ${fmt(list.length)} bundles`;
         stage.innerHTML = shown.map((r) => {
-          const addUrl = r.addUrl || `https://morphe.software/add-source?github=${encodeURIComponent(r.repo || "")}`;
           const jsonUrl = bundleJsonUrl(r.repo, r.host, r.source);
           return `
-            <article class="card" onclick="window.open('${esc(r.webUrl || addUrl)}','_blank','noopener')">
+            <article class="card" data-bundle="${esc(r.repo)}">
               ${repoAvatar(r.avatarUrl, r.repo)}
               <div class="card-body no-star">
                 <div class="card-title">${esc(r.repo || "Bundle")}</div>
-                <div class="card-pkg">${esc(r.host || "github.com")}</div>
+                <div class="card-pkg">${esc(r.host || "github.com")}${r._dt ? ` · ${esc(r._dt)}` : ""}</div>
                 <div class="badges">
                   ${r.appCount != null ? `<span class="badge blue">${fmt(r.appCount)} apps</span>` : ""}
                   ${r.patchCount != null ? `<span class="badge teal">${fmt(r.patchCount)} patches</span>` : ""}
-                  ${jsonUrl ? `<button type="button" class="badge" style="border:0;cursor:pointer;" data-copy-json="${esc(jsonUrl)}"><span class="material-symbols-rounded" style="font-size:13px;">content_copy</span>JSON URL</button>` : ""}
+                  ${healthBadgeHtml(r._health, r._forkOf, r._ageDays)}
+                  ${jsonUrl ? `<button type="button" class="badge" style="border:0;cursor:pointer;" data-copy-json="${esc(jsonUrl)}"><span class="material-symbols-rounded" style="font-size:13px;">content_copy</span>JSON</button>` : ""}
                 </div>
               </div>
             </article>`;
         }).join("") || `<div class="empty"><p style="margin-bottom:12px;">No bundles matched.</p><button class="pill-btn primary" onclick="resetFilters()">Clear filters</button></div>`;
+        stage.querySelectorAll("[data-bundle]").forEach((el) => (el.onclick = () => openBundleDrawer(el.dataset.bundle)));
         stage.querySelectorAll("[data-copy-json]").forEach((btn) => {
           btn.onclick = (e) => { e.stopPropagation(); copyText(btn.dataset.copyJson, "Copied bundle JSON URL"); };
         });
@@ -1137,6 +1533,9 @@
 
       stage.innerHTML = shown.map((a, idx) => {
         const isSaved = state.saved.has(a.packageName);
+        const matchPatches = q
+          ? (a.patches || []).filter((p) => p.toLowerCase().includes(q)).slice(0, 3)
+          : [];
         return `
           <article class="card" style="--i:${idx}" data-pkg="${esc(a.packageName)}">
             ${appIcon(a)}
@@ -1148,6 +1547,7 @@
                 <span class="badge">${fmt(a._sc)} ${a._sc === 1 ? "bundle" : "bundles"}</span>
                 ${a._dt ? `<span class="badge teal">${esc(a._dt)}</span>` : ""}
               </div>
+              ${matchPatches.length ? `<div class="match-row">${matchPatches.map((m) => `<span class="match-chip" title="Matching patch">${esc(m)}</span>`).join("")}</div>` : ""}
             </div>
             <button class="star-btn ${isSaved ? "saved" : ""}" data-star="${esc(a.packageName)}" aria-label="Bookmark app">
               <span class="material-symbols-rounded" style="font-size:19px;">${isSaved ? "bookmark" : "bookmark_border"}</span>
@@ -1160,12 +1560,115 @@
       $("moreWrap").style.display = list.length > state.limit ? "block" : "none";
     }
 
-    function openDrawer(pkg) {
+    function openBundleDrawer(repoName) {
+      const r = state.repos.find((x) => x.repo === repoName);
+      if (!r) return;
+      state.drawerPkg = null;
+      state.drawerBundle = repoName;
+      state.drawerView = "sources";
+      let bQuery = "";
+
+      $("dIcon").outerHTML = repoAvatar(r.avatarUrl, r.repo).replace('class="avatar"', 'class="avatar" id="dIcon"');
+      $("dTitle").textContent = r.repo;
+      $("dPkg").textContent = `${r.host || "github.com"}${r._dt ? " · " + r._dt : ""}`;
+      $("dStar").style.display = "none";
+      const jsonUrl = bundleJsonUrl(r.repo, r.host, r.source);
+      $("dCopy").onclick = () => copyText(jsonUrl, "Copied bundle JSON URL");
+
+      const addUrl = r.addUrl || `https://morphe.software/add-source?github=${encodeURIComponent(r.repo || "")}`;
+      const apps = [...(r._apps || [])].sort((a, b) => (a.name || a.packageName).localeCompare(b.name || b.packageName));
+
+      const renderApps = () => {
+        const q = bQuery.trim().toLowerCase();
+        const filtered = apps.filter((a) => !q || `${a.name} ${a.packageName}`.toLowerCase().includes(q));
+        $("bAppsList").innerHTML = filtered.slice(0, 120).map((a) => `
+          <button type="button" class="bundle-app-row" data-jump-app="${esc(a.packageName)}">
+            ${appIcon(a)}
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(a.name || a.packageName)}</div>
+              <div class="card-pkg" style="font-size:10.5px;">${esc(a.packageName)}</div>
+            </div>
+            <span class="badge blue">${fmt(a._pc)}</span>
+          </button>`).join("") || `<div class="empty" style="padding:18px;">No matching apps.</div>`;
+        $("bAppsList").querySelectorAll("[data-jump-app]").forEach((btn) => (btn.onclick = () => openDrawer(btn.dataset.jumpApp)));
+      };
+
+      $("dBody").innerHTML = `
+        <div class="badges" style="margin:0;">
+          <span class="badge blue">${fmt(r.appCount)} apps</span>
+          <span class="badge teal">${fmt(r.patchCount)} patches</span>
+          ${healthBadgeHtml(r._health, r._forkOf, r._ageDays)}
+        </div>
+        ${r._forkOf ? `<p class="mx-hint">Shares the exact same patch list as <strong>${esc(r._forkOf)}</strong>.</p>` : ""}
+        ${r.latestChanges?.title ? `<div style="font-size:12.5px;color:var(--text-2);background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-md);padding:9px 11px;"><strong>Latest:</strong> ${esc(r.latestChanges.title)}</div>` : ""}
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="pill-btn primary" href="${esc(addUrl)}" target="_blank" rel="noopener"><span class="material-symbols-rounded" style="font-size:17px;">add</span>Add to Morphe</a>
+          <button type="button" class="pill-btn" id="bCopyJson"><span class="material-symbols-rounded" style="font-size:16px;">content_copy</span>JSON URL</button>
+          ${r.webUrl ? `<a class="pill-btn" href="${esc(r.webUrl)}" target="_blank" rel="noopener"><span class="material-symbols-rounded" style="font-size:16px;">open_in_new</span>Repo</a>` : ""}
+        </div>
+        <input class="drawer-search" id="bAppSearch" type="search" placeholder="Filter ${fmt(apps.length)} supported apps..." autocomplete="off" />
+        <div id="bAppsList" style="display:grid;gap:7px;"></div>
+      `;
+      $("bCopyJson").onclick = () => copyText(jsonUrl, "Copied bundle JSON URL");
+      $("bAppSearch").oninput = (e) => { bQuery = e.target.value; renderApps(); };
+      renderApps();
+      $("drawer").classList.remove("wide");
+      syncHash();
+      $("backdrop").classList.add("open");
+      $("drawer").classList.add("open");
+    }
+
+    function openHealthDrawer() {
+      const h = state.health || {};
+      const sc = h.statusCounts || {};
+      state.drawerPkg = null;
+      state.drawerBundle = null;
+      $("dIcon").outerHTML = `<div class="app-icon" id="dIcon" style="background:var(--grad);"><span class="material-symbols-rounded" style="font-size:24px;">monitor_heart</span></div>`;
+      $("dTitle").textContent = "Index Health";
+      $("dPkg").textContent = h.generatedAt || "Latest sync";
+      $("dStar").style.display = "none";
+      $("dCopy").onclick = () => copyText(JSON.stringify(h, null, 2), "Copied health JSON");
+      $("dBody").innerHTML = `
+        <div class="health-grid">
+          <div class="health-stat"><strong>${fmt(h.totalScanned || state.repos.length)}</strong><span>Repos scanned</span></div>
+          <div class="health-stat"><strong>${fmt(h.activeCount || state.repos.length)}</strong><span>Repos indexed</span></div>
+          <div class="health-stat"><strong style="color:#10b981;">${fmt(sc.active || 0)}</strong><span>Active (&le;30d)</span></div>
+          <div class="health-stat"><strong style="color:var(--warn);">${fmt(sc.idle || 0)}</strong><span>Idle (31–90d)</span></div>
+          <div class="health-stat"><strong style="color:#ef4444;">${fmt(sc.stale || 0)}</strong><span>Stale (&gt;90d)</span></div>
+          <div class="health-stat"><strong>${fmt(h.duplicateForkCount || 0)}</strong><span>Duplicate forks</span></div>
+          <div class="health-stat"><strong>${fmt(h.failedCount || 0)}</strong><span>Unreachable</span></div>
+          <div class="health-stat"><strong>${fmt(h.prunedCount || 0)}</strong><span>Auto-pruned</span></div>
+        </div>
+        <p class="mx-hint">Repos that fail 8 consecutive syncs are moved automatically from <code>sources.txt</code> to <code>inactive.txt</code>.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="pill-btn" href="./health.json" target="_blank" rel="noopener"><span class="material-symbols-rounded" style="font-size:16px;">data_object</span>health.json</a>
+          <a class="pill-btn" href="./feed.xml" target="_blank" rel="noopener"><span class="material-symbols-rounded" style="font-size:16px;">rss_feed</span>feed.xml</a>
+        </div>
+      `;
+      $("drawer").classList.remove("wide");
+      $("backdrop").classList.add("open");
+      $("drawer").classList.add("open");
+    }
+
+    function openDrawer(pkg, initialView = "sources") {
       const app = state.apps.find((a) => a.packageName === pkg);
       if (!app) return;
+      state.drawerBundle = null;
       state.drawerPkg = pkg;
+      const srcs = app.sources || [];
+      let drawerTab = initialView === "compare" && srcs.length >= 2 ? "compare" : "sources";
+      state.drawerView = drawerTab;
       let drawerFilter = "";
+      let mxFilter = "all";
+      let mxQuery = "";
+      let mxSortCol = -1; // -1 = most bundles, >=0 = bundle index first
+      let mxHideStale = false;
+      let mxHideForks = false;
+      let mxPickerOpen = false;
+      let mxSelected = new Set(srcs.map((_, i) => i));
+      const latestAppVer = (app.versions || [])[0] || "";
 
+      $("dStar").style.display = "grid";
       $("dIcon").outerHTML = appIcon(app).replace('class="app-icon"', 'class="app-icon" id="dIcon"');
       $("dTitle").textContent = app.name || app.packageName;
       $("dPkg").textContent = app.packageName;
@@ -1180,18 +1683,23 @@
 
       const renderSourcesView = () => {
         const fq = drawerFilter.trim().toLowerCase();
-        const sourcesHtml = (app.sources || []).map((s, i) => {
+        const sourcesHtml = srcs.map((s, i) => {
           const matchedPatches = (s.patches || []).filter((p) => !fq || `${p.name} ${p.description || ""}`.toLowerCase().includes(fq));
           if (fq && !matchedPatches.length) return "";
           const addUrl = s.addUrl || `https://morphe.software/add-source?github=${encodeURIComponent(s.repo || "")}`;
           const expanded = i === 0 || !!fq;
+          const verChip = (s.versions || []).slice(0, 2).map((v) => `<span class="badge ${v === latestAppVer ? "teal" : ""}" style="font-size:9.5px;padding:1px 6px;">v${esc(v)}</span>`).join("");
           return `
             <div class="src-box ${expanded ? "expanded" : ""}">
               <div class="src-head" data-tog-box>
                 ${repoAvatar(s.avatarUrl, s.repo)}
                 <div style="min-width:0;flex:1;">
                   <div style="font-weight:700;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;">${esc(s.repo)}</div>
-                  <div style="font-size:11.5px;color:var(--text-3);">${fmt(matchedPatches.length)} patches ${s.latestChanges?.date ? "· " + esc(s.latestChanges.date) : ""}</div>
+                  <div style="font-size:11px;color:var(--text-3);display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:2px;">
+                    <span>${fmt(matchedPatches.length)} patches${s._dt ? " · " + esc(s._dt) : ""}</span>
+                    ${healthBadgeHtml(s._health, s.forkOf || s._localForkOf, s._ageDays)}
+                    ${verChip}
+                  </div>
                 </div>
                 <button type="button" class="icon-btn" style="width:34px;height:34px;min-width:34px;" data-dcopy-json="${esc(bundleJsonUrl(s.repo, s.host, s.source))}" title="Copy patches-bundle.json URL"><span class="material-symbols-rounded" style="font-size:17px;">content_copy</span></button>
                 <a class="pill-btn primary" style="height:34px;" href="${esc(addUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Add</a>
@@ -1215,20 +1723,204 @@
         $("dFilter").oninput = (e) => { drawerFilter = e.target.value; renderSourcesView(); const el = $("dFilter"); el.focus(); el.setSelectionRange(el.value.length, el.value.length); };
       };
 
+      const renderCompareView = () => {
+        $("drawer").classList.add("wide");
+
+        const staleCount = srcs.filter((s) => s._health === "stale").length;
+        const forkCount = srcs.filter((s) => s.forkOf || s._localForkOf).length;
+        const visibleIndices = srcs
+          .map((s, i) => ({ s, i }))
+          .filter(({ s, i }) => {
+            if (!mxSelected.has(i)) return false;
+            if (mxHideStale && s._health === "stale") return false;
+            if (mxHideForks && (s.forkOf || s._localForkOf)) return false;
+            return true;
+          })
+          .map((x) => x.i);
+        const visSrcs = visibleIndices.map((i) => srcs[i]);
+
+        // Build all-bundles patch matrix (mirrors morphe-patches.software matrix model)
+        const patchMap = new Map();
+        const bundleSets = visSrcs.map((s) => new Set((s.patches || []).map((p) => p.name)));
+        visSrcs.forEach((s, bi) => {
+          (s.patches || []).forEach((p) => {
+            if (!p.name) return;
+            const cur = patchMap.get(p.name) || { name: p.name, description: "", count: 0, present: new Array(visSrcs.length).fill(false) };
+            if (!cur.description && p.description) cur.description = p.description;
+            if (!cur.present[bi]) { cur.present[bi] = true; cur.count++; }
+            patchMap.set(p.name, cur);
+          });
+        });
+
+        const allRows = [...patchMap.values()];
+        const sharedCount = visSrcs.length ? allRows.filter((r) => r.count === visSrcs.length).length : 0;
+        const uniqueCount = allRows.filter((r) => r.count === 1).length;
+        const mq = mxQuery.trim().toLowerCase();
+
+        const rows = allRows
+          .filter((r) => {
+            if (mxFilter === "shared" && r.count !== visSrcs.length) return false;
+            if (mxFilter === "unique" && r.count !== 1) return false;
+            if (mxFilter === "diff" && r.count === visSrcs.length) return false;
+            if (mq && !`${r.name} ${r.description}`.toLowerCase().includes(mq)) return false;
+            return true;
+          })
+          .sort((a, b) => {
+            if (mxSortCol >= 0 && mxSortCol < visSrcs.length) {
+              const diff = (b.present[mxSortCol] ? 1 : 0) - (a.present[mxSortCol] ? 1 : 0);
+              if (diff !== 0) return diff;
+            }
+            return b.count - a.count || a.name.localeCompare(b.name);
+          });
+
+        const shareUrl = `${location.origin}${location.pathname}#app=${encodeURIComponent(pkg)}&view=compare`;
+        const container = $("dContent");
+        container.innerHTML = `
+          <div class="mx-tools">
+            <span class="mx-hint">${visSrcs.length}/${srcs.length} bundles · swipe sideways · tap row for details</span>
+            <button type="button" class="mx-chip" id="mxCopyLink" title="Copy direct link to this compare view"><span class="material-symbols-rounded" style="font-size:13px;">link</span>Share</button>
+          </div>
+          <input class="drawer-search" id="mxSearch" type="search" value="${esc(mxQuery)}" placeholder="Search patches..." style="height:36px;font-size:12.5px;" autocomplete="off" />
+          <div class="mx-filters">
+            <button class="mx-chip ${mxFilter === "all" ? "active" : ""}" data-mf="all">All (${allRows.length})</button>
+            <button class="mx-chip ${mxFilter === "diff" ? "active" : ""}" data-mf="diff">Diff (${allRows.length - sharedCount})</button>
+            <button class="mx-chip ${mxFilter === "shared" ? "active" : ""}" data-mf="shared">Shared (${sharedCount})</button>
+            <button class="mx-chip ${mxFilter === "unique" ? "active" : ""}" data-mf="unique">Unique (${uniqueCount})</button>
+            <button class="mx-chip ${mxPickerOpen ? "active" : ""}" id="mxPickerToggle">Pick (${mxSelected.size})</button>
+            ${staleCount ? `<button class="mx-chip ${mxHideStale ? "active" : ""}" id="mxStaleToggle">Hide stale (${staleCount})</button>` : ""}
+            ${forkCount ? `<button class="mx-chip ${mxHideForks ? "active" : ""}" id="mxForkToggle">Hide forks (${forkCount})</button>` : ""}
+          </div>
+          ${mxPickerOpen ? `
+            <div class="mx-picker">
+              <button type="button" class="mx-pick-chip" id="mxPickTop5">Top 5</button>
+              <button type="button" class="mx-pick-chip" id="mxPickActive">Active only</button>
+              <button type="button" class="mx-pick-chip" id="mxPickAll">All</button>
+              ${srcs.map((s, i) => `<button type="button" class="mx-pick-chip ${mxSelected.has(i) ? "on" : ""} ${s._health === "stale" ? "stale" : ""}" data-pick-idx="${i}">${esc(s.repo.split("/")[0])}</button>`).join("")}
+            </div>` : ""}
+          <div class="mx-wrap">
+            ${visSrcs.length ? `<table class="mx-table">
+              <thead>
+                <tr>
+                  <th>Patch (${rows.length})</th>
+                  ${visSrcs.map((s, idx) => {
+                    const shortName = s.repo.split("/")[0];
+                    const addUrl = s.addUrl || `https://morphe.software/add-source?github=${encodeURIComponent(s.repo || "")}`;
+                    const bVer = (s.versions || [])[0] || "";
+                    const verOld = bVer && latestAppVer && bVer !== latestAppVer;
+                    return `<th>
+                      <button type="button" class="mx-bundle-btn" data-mx-col="${idx}" title="Sort by ${esc(s.repo)}${s._dt ? " (" + s._dt + ")" : ""}">
+                        ${repoAvatar(s.avatarUrl, s.repo)}
+                        <span class="mx-bundle-name" style="${mxSortCol === idx ? "color:var(--teal);" : ""}">${esc(shortName)}</span>
+                        <span class="mx-bundle-count">${bundleSets[idx].size}${s._health === "stale" ? " · stale" : ""}</span>
+                        ${bVer ? `<span class="mx-bundle-ver ${verOld ? "old" : ""}" title="Target version v${esc(bVer)}">v${esc(bVer)}</span>` : ""}
+                      </button>
+                      <a class="mx-add" href="${esc(addUrl)}" target="_blank" rel="noopener">+ Add</a>
+                    </th>`;
+                  }).join("")}
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map((r) => {
+                  const isUniq = visSrcs.length > 1 && r.count === 1;
+                  const isShared = visSrcs.length > 1 && r.count === visSrcs.length;
+                  const rowCls = isUniq ? "mx-row-unique" : isShared ? "mx-row-shared" : "";
+                  const pillCls = isUniq ? "unique" : isShared ? "shared" : "";
+                  return `<tr data-mx-row class="${rowCls}">
+                    <td title="${esc(r.name)}">
+                      <span class="mx-patch-name">${esc(r.name)}</span>
+                      <span class="mx-count-pill ${pillCls}" title="Included in ${r.count} of ${visSrcs.length} shown bundles">in ${r.count}/${visSrcs.length}</span>
+                      ${r.description ? `<span class="mx-patch-desc">${esc(r.description)}</span>` : ""}
+                    </td>
+                    ${r.present.map((has) => `<td class="mx-cell"><span class="material-symbols-rounded ${has ? "mx-yes" : "mx-no"}">${has ? "check_circle" : "remove"}</span></td>`).join("")}
+                  </tr>`;
+                }).join("") || `<tr><td colspan="${visSrcs.length + 1}" style="text-align:center;color:var(--text-3);padding:18px;">No patches match.</td></tr>`}
+              </tbody>
+            </table>` : `<div class="empty" style="padding:20px;">No bundles selected — turn off a filter or pick bundles above.</div>`}
+          </div>
+        `;
+
+        $("mxCopyLink").onclick = () => copyText(shareUrl, "Copied compare link");
+        container.querySelectorAll("[data-mf]").forEach((b) => (b.onclick = () => { mxFilter = b.dataset.mf; renderCompareView(); }));
+        container.querySelectorAll("[data-mx-row]").forEach((tr) => (tr.onclick = () => tr.classList.toggle("open-desc")));
+        container.querySelectorAll("[data-mx-col]").forEach((b) => {
+          b.onclick = () => {
+            const idx = Number(b.dataset.mxCol);
+            mxSortCol = mxSortCol === idx ? -1 : idx;
+            renderCompareView();
+          };
+        });
+        $("mxPickerToggle").onclick = () => { mxPickerOpen = !mxPickerOpen; renderCompareView(); };
+        const stBtn = $("mxStaleToggle");
+        if (stBtn) stBtn.onclick = () => { mxHideStale = !mxHideStale; mxSortCol = -1; renderCompareView(); };
+        const fkBtn = $("mxForkToggle");
+        if (fkBtn) fkBtn.onclick = () => { mxHideForks = !mxHideForks; mxSortCol = -1; renderCompareView(); };
+        const top5 = $("mxPickTop5");
+        if (top5) top5.onclick = () => { mxSelected = new Set(srcs.slice(0, 5).map((_, i) => i)); mxSortCol = -1; renderCompareView(); };
+        const actOnly = $("mxPickActive");
+        if (actOnly) actOnly.onclick = () => {
+          const idxs = srcs.map((s, i) => (s._health === "active" ? i : -1)).filter((i) => i >= 0);
+          mxSelected = new Set(idxs.length ? idxs : srcs.map((_, i) => i));
+          mxSortCol = -1; renderCompareView();
+        };
+        const pickAll = $("mxPickAll");
+        if (pickAll) pickAll.onclick = () => { mxSelected = new Set(srcs.map((_, i) => i)); mxSortCol = -1; renderCompareView(); };
+        container.querySelectorAll("[data-pick-idx]").forEach((b) => {
+          b.onclick = () => {
+            const i = Number(b.dataset.pickIdx);
+            if (mxSelected.has(i)) { if (mxSelected.size > 1) mxSelected.delete(i); }
+            else mxSelected.add(i);
+            mxSortCol = -1;
+            renderCompareView();
+          };
+        });
+        const srch = $("mxSearch");
+        if (srch) {
+          srch.oninput = (e) => {
+            mxQuery = e.target.value;
+            renderCompareView();
+            const el = $("mxSearch");
+            el.focus();
+            el.setSelectionRange(el.value.length, el.value.length);
+          };
+        }
+      };
+
+      const hasMulti = srcs.length >= 2;
+      const apkLinks = apkSearchLinks(app);
       $("dBody").innerHTML = `
         <div class="badges" style="margin:0;">
           <span class="badge blue">${fmt(app._pc)} patches</span>
           <span class="badge">${fmt(app._sc)} bundles</span>
-          ${(app.versions || []).slice(0, 8).map((v) => `<span class="badge teal">v${esc(v)}</span>`).join("")}
+          ${(app.versions || []).slice(0, 6).map((v) => `<span class="badge teal">v${esc(v)}</span>`).join("")}
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <a class="pill-btn primary" href="${esc(buildHelperIntentUrl(app))}"><span class="material-symbols-rounded" style="font-size:18px;">download</span>Open in Morphe Helper</a>
           <button type="button" class="pill-btn" onclick="copyText('${esc(app.packageName)}', 'Copied ${esc(app.packageName)}')"><span class="material-symbols-rounded" style="font-size:17px;">content_copy</span>Copy ID</button>
         </div>
+        <div class="apk-links">
+          ${apkLinks.map((l) => `<a class="apk-link" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="material-symbols-rounded" style="font-size:14px;">search</span>${esc(l.label)}</a>`).join("")}
+        </div>
+        ${hasMulti ? `<div class="drawer-tabs">
+          <button class="${drawerTab === "sources" ? "active" : ""}" data-dtab="sources"><span class="material-symbols-rounded" style="font-size:17px;">inventory_2</span>Sources</button>
+          <button class="${drawerTab === "compare" ? "active" : ""}" data-dtab="compare"><span class="material-symbols-rounded" style="font-size:17px;">compare_arrows</span>Compare</button>
+        </div>` : ""}
         <div id="dContent" style="display:grid;gap:10px;"></div>
       `;
 
-      renderSourcesView();
+      if (drawerTab === "compare") renderCompareView();
+      else renderSourcesView();
+      if (hasMulti) {
+        $("dBody").querySelectorAll("[data-dtab]").forEach((btn) => {
+          btn.onclick = () => {
+            $("dBody").querySelectorAll("[data-dtab]").forEach((b) => b.classList.toggle("active", b === btn));
+            drawerTab = btn.dataset.dtab;
+            state.drawerView = drawerTab;
+            if (drawerTab === "compare") renderCompareView();
+            else { $("drawer").classList.remove("wide"); renderSourcesView(); }
+            syncHash();
+          };
+        });
+      }
       syncHash();
       $("backdrop").classList.add("open");
       $("drawer").classList.add("open");
@@ -1236,8 +1928,11 @@
 
     function closeDrawer() {
       $("backdrop").classList.remove("open");
-      $("drawer").classList.remove("open");
+      $("drawer").classList.remove("open", "wide");
       state.drawerPkg = null;
+      state.drawerBundle = null;
+      state.drawerView = "sources";
+      $("dStar").style.display = "grid";
       syncHash();
     }
     $("dClose").onclick = closeDrawer;
@@ -1287,14 +1982,59 @@
       });
     });
     $("moreBtn").onclick = () => { state.limit += 60; render(); };
+    $("healthBtn").onclick = openHealthDrawer;
+
+    // Saved tab export / import / share link
+    $("exportSavedBtn").onclick = () => {
+      const list = [...state.saved];
+      const blob = new Blob([JSON.stringify({ saved: list, exportedAt: new Date().toISOString() }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "morphe-index-saved.json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      showToast(`Exported ${list.length} bookmarks`, "download");
+    };
+    $("importSavedBtn").onclick = () => $("importSavedInput").click();
+    $("importSavedInput").onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const arr = Array.isArray(parsed) ? parsed : (parsed.saved || []);
+        let added = 0;
+        arr.forEach((pkg) => {
+          if (typeof pkg === "string" && pkg.trim() && !state.saved.has(pkg.trim())) {
+            state.saved.add(pkg.trim());
+            added++;
+          }
+        });
+        saveBookmarks();
+        showToast(`Imported ${added} bookmark${added === 1 ? "" : "s"}`, "upload");
+        render();
+      } catch {
+        showToast("Invalid bookmarks JSON", "error");
+      }
+      e.target.value = "";
+    };
+    $("shareSavedBtn").onclick = () => {
+      if (!state.saved.size) { showToast("No bookmarks yet", "info"); return; }
+      const url = `${location.origin}${location.pathname}#tab=saved&saved=${encodeURIComponent([...state.saved].join(","))}`;
+      copyText(url, "Copied shareable bookmarks link");
+    };
 
     window.addEventListener("keydown", (e) => {
-      if (e.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+      const inInput = ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName);
+      if (e.key === "/" && !inInput) {
         e.preventDefault(); $("searchInput").focus();
       } else if (e.key === "Escape") {
         sortDD.classList.remove("open");
         $("sortTrigger").setAttribute("aria-expanded", "false");
         closeDrawer();
+      } else if (!inInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (e.key === "1") setTab("apps");
+        else if (e.key === "2") setTab("bundles");
+        else if (e.key === "3") setTab("saved");
       }
     });
 

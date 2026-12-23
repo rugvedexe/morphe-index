@@ -1,4 +1,4 @@
-const CACHE_NAME = "morphe-archive-shell-v3";
+const CACHE_NAME = "morphe-index-shell-v1";
 const SHELL_ASSETS = [
   "./",
   "./index.html",

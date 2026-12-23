@@ -73,7 +73,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for f in data/sources.txt data/icon_cache.json data/icon_misses.json SOURCES.md; do
+          for f in data/sources.txt data/inactive.txt data/source_health.json data/icon_cache.json data/icon_misses.json SOURCES.md; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then

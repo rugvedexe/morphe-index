@@ -1,4 +1,4 @@
-"""Resolve and cache Android app icons for morphe-archive."""
+"""Resolve and cache Android app icons for Morphe Index."""
 from __future__ import annotations
 
 import concurrent.futures

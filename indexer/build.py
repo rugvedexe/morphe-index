@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone Morphe Archive index builder.
+Standalone Morphe Index builder.
 
 Reads community patch repo references from data/sources.txt, optionally discovers
 new GitHub repos, inspects patches-bundle.json and patches-list.json concurrently,
@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import concurrent.futures
 import datetime as dt
+import email.utils
+import hashlib
 import json
 import os
 import re
@@ -20,6 +22,7 @@ import sys
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 from icons import enrich_app_icons
 
@@ -27,13 +30,66 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 DOCS_DIR = ROOT / "docs"
 SOURCES_FILE = DATA_DIR / "sources.txt"
+INACTIVE_FILE = DATA_DIR / "inactive.txt"
 BLOCKED_FILE = DATA_DIR / "blocked.txt"
+SOURCE_HEALTH_FILE = DATA_DIR / "source_health.json"
 ICON_CACHE = DATA_DIR / "icon_cache.json"
 ICON_MISSES = DATA_DIR / "icon_misses.json"
 SOURCES_MD = ROOT / "SOURCES.md"
+PRUNE_FAILURE_THRESHOLD = 8
+SITE_URL = "https://rugvedexe.github.io/morphe-index/"
 
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
-HTTP_UA = "MorpheArchiveIndexer/1.0 (+https://github.com/rugvedexe/morphe-archive)"
+HTTP_UA = "MorpheIndexBot/1.0 (+https://github.com/rugvedexe/morphe-index)"
+
+
+def classify_health(date_str: str, today: dt.date) -> tuple[str, int | None]:
+    """Return (status, age_days) where status is active|idle|stale|unknown."""
+    m = DATE_RE.search(date_str or "")
+    if not m:
+        return "unknown", None
+    try:
+        parsed = dt.date.fromisoformat(m.group(0))
+        age = max(0, (today - parsed).days)
+    except ValueError:
+        return "unknown", None
+    if age <= 30:
+        return "active", age
+    if age <= 90:
+        return "idle", age
+    return "stale", age
+
+
+def load_source_health() -> dict[str, dict]:
+    if not SOURCE_HEALTH_FILE.exists():
+        return {}
+    try:
+        raw = json.loads(SOURCE_HEALTH_FILE.read_text(encoding="utf-8"))
+        return raw if isinstance(raw, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_source_health(health_map: dict[str, dict]) -> None:
+    SOURCE_HEALTH_FILE.parent.mkdir(parents=True, exist_ok=True)
+    SOURCE_HEALTH_FILE.write_text(
+        json.dumps(health_map, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+
+def compute_repo_fingerprint(apps_map: dict[str, dict], universal: list[dict]) -> str:
+    """Stable SHA-1 signature of all package:patch pairs to spot byte-equivalent forks."""
+    tokens: list[str] = []
+    for pkg, info in apps_map.items():
+        for p_name in info["patches"].keys():
+            tokens.append(f"{pkg}:{p_name}")
+    for u in universal:
+        tokens.append(f"*:{u.get('name', '')}")
+    if not tokens:
+        return ""
+    tokens.sort()
+    return hashlib.sha1("\n".join(tokens).encode("utf-8")).hexdigest()[:16]
 
 
 def read_lines(path: Path) -> list[str]:
@@ -135,9 +191,21 @@ def extract_date(bundle: dict) -> tuple[str, str]:
     elif isinstance(changes, str):
         title = changes.splitlines()[0][:120].strip()
     if not date:
-        m = DATE_RE.search(title) or DATE_RE.search(str(bundle.get("updatedAt") or ""))
-        if m:
-            date = m.group(0)
+        for field in (
+            bundle.get("created_at"),
+            bundle.get("createdAt"),
+            bundle.get("updated_at"),
+            bundle.get("updatedAt"),
+            bundle.get("date"),
+            title,
+            bundle.get("description"),
+        ):
+            if not field:
+                continue
+            m = DATE_RE.search(str(field))
+            if m:
+                date = m.group(0)
+                break
     if not title and version:
         title = f"{version} ({date})" if date else version
     return title, date
@@ -261,6 +329,7 @@ def inspect_repo(meta: dict) -> dict | None:
                 entry["patches"][p_name] = p_desc
             entry["versions"].update(vers)
 
+    fingerprint = compute_repo_fingerprint(apps_map, universal)
     return {
         "repo": meta["repo"],
         "host": meta["host"],
@@ -270,6 +339,7 @@ def inspect_repo(meta: dict) -> dict | None:
         "source": source_url,
         "patchCount": total_patches,
         "appCount": len(apps_map),
+        "fingerprint": fingerprint,
         "latestChanges": {
             "title": title,
             "date": date,
@@ -291,6 +361,9 @@ def compact_source(s: dict) -> dict:
         "avatarUrl": s.get("avatarUrl"),
         "versions": s.get("versions", []),
         "patches": s.get("patches", []),
+        "health": s.get("health"),
+        "ageDays": s.get("ageDays"),
+        "forkOf": s.get("forkOf"),
     }
     if lc.get("title") or lc.get("date"):
         out["latestChanges"] = {"title": lc.get("title", ""), "date": lc.get("date", "")}
@@ -300,6 +373,9 @@ def compact_source(s: dict) -> dict:
 def build_index(limit: int | None = None, discover: bool = False) -> dict:
     blocked = {line.lower() for line in read_lines(BLOCKED_FILE)}
     seeds = read_lines(SOURCES_FILE)
+    health_map = load_source_health()
+    today = dt.datetime.now(dt.timezone.utc).date()
+    today_iso = today.isoformat()
 
     if discover:
         token = os.environ.get("GITHUB_TOKEN")
@@ -323,6 +399,8 @@ def build_index(limit: int | None = None, discover: bool = False) -> dict:
         if key in seen:
             continue
         seen.add(key)
+        meta["rawLine"] = line
+        meta["healthKey"] = key
         metas.append(meta)
 
     if limit:
@@ -330,14 +408,71 @@ def build_index(limit: int | None = None, discover: bool = False) -> dict:
 
     print(f"Inspecting {len(metas)} patch repositories...")
     active_repos: list[dict] = []
+    succeeded_keys: set[str] = set()
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
-        futures = [pool.submit(inspect_repo, m) for m in metas]
-        for fut in concurrent.futures.as_completed(futures):
+        future_map = {pool.submit(inspect_repo, m): m for m in metas}
+        for fut in concurrent.futures.as_completed(future_map):
+            meta = future_map[fut]
             res = fut.result()
             if res and (res["appCount"] > 0 or res["universal"]):
                 active_repos.append(res)
+                succeeded_keys.add(meta["healthKey"])
 
-    print(f"Active repositories with patches: {len(active_repos)}")
+    failed_count = len(metas) - len(succeeded_keys)
+    pruned_lines: list[str] = []
+
+    # Only update failure tracking on full runs (never prune during INDEX_LIMIT dry-runs)
+    if not limit:
+        for meta in metas:
+            hk = meta["healthKey"]
+            prev = health_map.get(hk, {})
+            if hk in succeeded_keys:
+                health_map[hk] = {"failures": 0, "lastOk": today_iso}
+            else:
+                fails = int(prev.get("failures", 0)) + 1
+                health_map[hk] = {"failures": fails, "lastOk": prev.get("lastOk", "")}
+                if fails >= PRUNE_FAILURE_THRESHOLD:
+                    pruned_lines.append(meta["rawLine"])
+
+        if pruned_lines:
+            pruned_lc = {x.lower() for x in pruned_lines}
+            kept_seeds = [s for s in seeds if s.lower() not in pruned_lc]
+            existing_inactive = read_lines(INACTIVE_FILE)
+            inactive_lc = {x.lower() for x in existing_inactive}
+            merged_inactive = existing_inactive + [x for x in pruned_lines if x.lower() not in inactive_lc]
+            SOURCES_FILE.write_text("\n".join(kept_seeds) + "\n", encoding="utf-8")
+            INACTIVE_FILE.write_text("\n".join(sorted(set(merged_inactive), key=str.lower)) + "\n", encoding="utf-8")
+            print(f"Pruned {len(pruned_lines)} dead sources (>= {PRUNE_FAILURE_THRESHOLD} consecutive failures) to inactive.txt")
+
+        # Keep health map tidy for active/tracked sources only
+        active_hk = {m["healthKey"] for m in metas}
+        health_map = {k: v for k, v in health_map.items() if k in active_hk and k.lower() not in {p.lower() for p in pruned_lines}}
+        save_source_health(health_map)
+
+    print(f"Active repositories with patches: {len(active_repos)} (failed/empty: {failed_count})")
+
+    # Classify bundle health & detect duplicate patch fingerprints
+    canonical_by_fp: dict[str, str] = {}
+    status_counts = {"active": 0, "idle": 0, "stale": 0, "unknown": 0}
+    duplicate_fork_count = 0
+
+    for r in sorted(active_repos, key=lambda x: (-x["patchCount"], -x["appCount"], x["repo"].lower())):
+        status, age_days = classify_health(r["latestChanges"]["date"], today)
+        r["health"] = status
+        r["ageDays"] = age_days
+        status_counts[status] = status_counts.get(status, 0) + 1
+
+        fp = r.get("fingerprint") or ""
+        if fp and (r["patchCount"] >= 2 or r["appCount"] >= 1):
+            owner_repo = canonical_by_fp.get(fp)
+            if owner_repo and owner_repo.lower() != r["repo"].lower():
+                r["forkOf"] = owner_repo
+                duplicate_fork_count += 1
+            else:
+                canonical_by_fp[fp] = r["repo"]
+                r["forkOf"] = None
+        else:
+            r["forkOf"] = None
 
     merged_apps: dict[str, dict] = {}
     universal_sources: list[dict] = []
@@ -355,6 +490,9 @@ def build_index(limit: int | None = None, discover: bool = False) -> dict:
             "avatarUrl": r["avatarUrl"],
             "appCount": r["appCount"],
             "patchCount": r["patchCount"],
+            "health": r["health"],
+            "ageDays": r["ageDays"],
+            "forkOf": r["forkOf"],
             "latestChanges": {"title": r["latestChanges"]["title"], "date": r["latestChanges"]["date"]},
         })
 
@@ -365,6 +503,9 @@ def build_index(limit: int | None = None, discover: bool = False) -> dict:
                 "webUrl": r["webUrl"],
                 "addUrl": r["addUrl"],
                 "avatarUrl": r["avatarUrl"],
+                "health": r["health"],
+                "appCount": r["appCount"],
+                "patchCount": r["patchCount"],
                 "latestChanges": r["latestChanges"],
             })
 
@@ -378,6 +519,9 @@ def build_index(limit: int | None = None, discover: bool = False) -> dict:
                 "source": r["source"],
                 "avatarUrl": r["avatarUrl"],
                 "patches": r["universal"],
+                "health": r["health"],
+                "ageDays": r["ageDays"],
+                "forkOf": r["forkOf"],
                 "latestChanges": {"title": r["latestChanges"]["title"], "date": r["latestChanges"]["date"]},
             })
 
@@ -414,6 +558,9 @@ def build_index(limit: int | None = None, discover: bool = False) -> dict:
                 "addUrl": r["addUrl"],
                 "source": r["source"],
                 "avatarUrl": r["avatarUrl"],
+                "health": r["health"],
+                "ageDays": r["ageDays"],
+                "forkOf": r["forkOf"],
                 "latestChanges": r["latestChanges"],
                 "versions": v_list,
                 "patches": p_list,
@@ -438,15 +585,29 @@ def build_index(limit: int | None = None, discover: bool = False) -> dict:
     print(f"Resolved {new_icons} new app icons")
 
     recent_sources.sort(key=lambda r: r["latestChanges"].get("date", ""), reverse=True)
-    generated_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    generated_dt = dt.datetime.now(dt.timezone.utc)
+    generated_at = generated_dt.strftime("%Y-%m-%d %H:%M UTC")
     total_patches = sum(len(a["patches"]) for a in apps_out)
+
+    health_summary = {
+        "generatedAt": generated_at,
+        "generatedIso": generated_dt.isoformat(),
+        "totalScanned": len(metas),
+        "activeCount": len(repo_summaries),
+        "failedCount": failed_count,
+        "prunedCount": len(pruned_lines),
+        "duplicateForkCount": duplicate_fork_count,
+        "statusCounts": status_counts,
+    }
 
     return {
         "generatedAt": generated_at,
+        "generatedIso": generated_dt.isoformat(),
         "repoCount": len(repo_summaries),
         "appCount": len(apps_out),
         "patchCount": total_patches,
         "universalPatchCount": total_universal,
+        "health": health_summary,
         "repos": repo_summaries,
         "universalSources": universal_sources,
         "recentSources": recent_sources[:80],
@@ -454,19 +615,69 @@ def build_index(limit: int | None = None, discover: bool = False) -> dict:
     }
 
 
+def write_rss_feed(data: dict) -> Path:
+    feed_path = DOCS_DIR / "feed.xml"
+    now_rfc = email.utils.format_datetime(dt.datetime.now(dt.timezone.utc))
+    items_xml: list[str] = []
+    for r in (data.get("recentSources") or [])[:50]:
+        lc = r.get("latestChanges") or {}
+        repo = r.get("repo") or "bundle"
+        title = lc.get("title") or "Updated release"
+        date_str = lc.get("date") or ""
+        pub_rfc = now_rfc
+        m = DATE_RE.search(date_str)
+        if m:
+            try:
+                d_obj = dt.datetime.fromisoformat(m.group(0) + "T00:00:00+00:00")
+                pub_rfc = email.utils.format_datetime(d_obj)
+            except ValueError:
+                pass
+        link = r.get("webUrl") or SITE_URL
+        desc = f"{repo} — {r.get('appCount', 0)} apps, {r.get('patchCount', 0)} patches. {title}"
+        guid = f"{repo}@{date_str or title}"
+        items_xml.append(
+            "    <item>\n"
+            f"      <title>{xml_escape(f'{repo}: {title}')}</title>\n"
+            f"      <link>{xml_escape(link)}</link>\n"
+            f"      <guid isPermaLink=\"false\">{xml_escape(guid)}</guid>\n"
+            f"      <pubDate>{pub_rfc}</pubDate>\n"
+            f"      <description>{xml_escape(desc)}</description>\n"
+            "    </item>"
+        )
+
+    rss = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0">\n'
+        "  <channel>\n"
+        "    <title>Morphe Index — Bundle Updates</title>\n"
+        f"    <link>{xml_escape(SITE_URL)}</link>\n"
+        "    <description>Latest Morphe patch bundle updates and releases.</description>\n"
+        f"    <lastBuildDate>{now_rfc}</lastBuildDate>\n"
+        + "\n".join(items_xml)
+        + "\n  </channel>\n</rss>\n"
+    )
+    feed_path.write_text(rss, encoding="utf-8")
+    return feed_path
+
+
 def write_outputs(data: dict) -> None:
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     full_path = DOCS_DIR / "data.json"
     lite_path = DOCS_DIR / "apps-lite.json"
+    health_path = DOCS_DIR / "health.json"
 
     full_path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    health_path.write_text(json.dumps(data.get("health") or {}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    feed_path = write_rss_feed(data)
 
     lite = {
         "generatedAt": data["generatedAt"],
+        "generatedIso": data.get("generatedIso"),
         "repoCount": data["repoCount"],
         "appCount": data["appCount"],
         "patchCount": data["patchCount"],
         "universalPatchCount": data["universalPatchCount"],
+        "health": data.get("health"),
         "repos": data["repos"],
         "universalSources": [compact_source(u) for u in data["universalSources"]],
         "apps": [
@@ -490,16 +701,20 @@ def write_outputs(data: dict) -> None:
         "",
         f"Updated: `{data['generatedAt']}` — **{data['repoCount']}** repos, **{data['appCount']}** apps, **{data['patchCount']}** patches.",
         "",
-        "| Repository | Host | Apps | Patches |",
-        "| --- | --- | ---: | ---: |",
+        "| Repository | Host | Status | Apps | Patches |",
+        "| --- | --- | --- | ---: | ---: |",
     ]
     for r in data["repos"]:
-        md_lines.append(f"| [{r['repo']}]({r['webUrl']}) | `{r['host']}` | {r['appCount']} | {r['patchCount']} |")
+        st = r.get("health") or "unknown"
+        if r.get("forkOf"):
+            st = f"{st} (fork)"
+        md_lines.append(f"| [{r['repo']}]({r['webUrl']}) | `{r['host']}` | {st} | {r['appCount']} | {r['patchCount']} |")
     SOURCES_MD.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
 
     print(
         f"Wrote {full_path.name} ({full_path.stat().st_size / 1024:.0f} KB), "
-        f"{lite_path.name} ({lite_path.stat().st_size / 1024:.0f} KB), and SOURCES.md"
+        f"{lite_path.name} ({lite_path.stat().st_size / 1024:.0f} KB), "
+        f"{health_path.name}, {feed_path.name}, and SOURCES.md"
     )
 
 

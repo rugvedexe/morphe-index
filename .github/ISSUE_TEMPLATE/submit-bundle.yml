@@ -1,0 +1,20 @@
+name: Submit a Patch Bundle
+description: Suggest a GitHub or GitLab Morphe patch repository to be indexed.
+title: "[Bundle] owner/repo"
+labels: ["bundle-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for suggesting a patch bundle! Make sure the repository publishes `patches-bundle.json` and `patches-list.json` on `main` or `master`.
+  - type: input
+    id: repo
+    attributes:
+      label: Repository URL or owner/repo
+      placeholder: https://github.com/owner/morphe-patches
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      placeholder: Main apps supported or anything else worth noting.

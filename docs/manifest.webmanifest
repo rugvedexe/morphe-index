@@ -1,6 +1,6 @@
 {
-  "name": "Morphe Archive",
-  "short_name": "Morphe Archive",
+  "name": "Morphe Index",
+  "short_name": "Morphe Index",
   "description": "Android apps, patch bundles, and recent updates for Morphe Manager.",
   "start_url": "./",
   "display": "standalone",

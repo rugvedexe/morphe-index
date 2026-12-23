@@ -6,4 +6,6 @@ __pycache__/
 # Generated on CI and deployed straight as GitHub Pages artifact (keeps git history small!)
 docs/data.json
 docs/apps-lite.json
+docs/health.json
+docs/feed.xml
 docs/morphe_archive_config_v*.json
