@@ -1,6 +1,6 @@
 # Active Sources
 
-Updated: `2026-12-23 00:08 UTC` — **928** repos, **2399** apps, **16130** patches.
+Updated: `2026-12-23 04:13 UTC` — **928** repos, **2399** apps, **16175** patches.
 
 | Repository | Host | Status | Apps | Patches |
 | --- | --- | --- | ---: | ---: |
@@ -36,12 +36,12 @@ Updated: `2026-12-23 00:08 UTC` — **928** repos, **2399** apps, **16130** patc
 | [k4z3x0r/kazexor-patches](https://github.com/k4z3x0r/kazexor-patches) | `github.com` | active | 4 | 200 |
 | [ineednotitle/Proteus-Patches](https://github.com/ineednotitle/Proteus-Patches) | `github.com` | active | 37 | 199 |
 | [Kevz-ozz/Bettercord-Patches](https://github.com/Kevz-ozz/Bettercord-Patches) | `github.com` | active | 1 | 188 |
+| [jordanwoodson/lurk-morphe-patches](https://github.com/jordanwoodson/lurk-morphe-patches) | `github.com` | active | 3 | 182 |
 | [CasketPizza/MorphePatches](https://github.com/CasketPizza/MorphePatches) | `github.com` | active | 12 | 172 |
 | [SysAdminDoc/HushFeed](https://github.com/SysAdminDoc/HushFeed) | `github.com` | active | 2 | 166 |
 | [Wake-Old-Hyphen/hushfeed](https://github.com/Wake-Old-Hyphen/hushfeed) | `github.com` | active (fork) | 2 | 166 |
 | [icysymmetra/tiktok-patches-for-morphe](https://github.com/icysymmetra/tiktok-patches-for-morphe) | `github.com` | active | 1 | 162 |
 | [xboyrex/rex-ig-lite](https://github.com/xboyrex/rex-ig-lite) | `github.com` | idle | 2 | 161 |
-| [jordanwoodson/lurk-morphe-patches](https://github.com/jordanwoodson/lurk-morphe-patches) | `github.com` | active | 3 | 156 |
 | [AgentKosticka/Jam-Patches](https://github.com/AgentKosticka/Jam-Patches) | `github.com` | idle | 3 | 151 |
 | [JamQueueSharing/Jam-Patches](https://github.com/JamQueueSharing/Jam-Patches) | `github.com` | idle (fork) | 3 | 151 |
 | [0-BlackSpectrum-0/channel-blacklist-patch](https://github.com/0-BlackSpectrum-0/channel-blacklist-patch) | `github.com` | active | 1 | 149 |
@@ -67,6 +67,7 @@ Updated: `2026-12-23 00:08 UTC` — **928** repos, **2399** apps, **16130** patc
 | [wchill/rvx-morphed](https://github.com/wchill/rvx-morphed) | `github.com` | stale | 2 | 113 |
 | [Entree3k/Morning-Entree-Patches](https://github.com/Entree3k/Morning-Entree-Patches) | `github.com` | active | 116 | 102 |
 | [mich111discord/MightyMichs-Patches](https://github.com/mich111discord/MightyMichs-Patches) | `github.com` | active | 51 | 102 |
+| [RashKash103/sync-up](https://github.com/RashKash103/sync-up) | `github.com` | active | 1 | 100 |
 | [JAPofc/japatch](https://github.com/JAPofc/japatch) | `github.com` | active | 1 | 99 |
 | [official-Arvind/Jigar-Morphe](https://github.com/official-Arvind/Jigar-Morphe) | `github.com` | active | 18 | 99 |
 | [durgesh0505/chiggi_morphe_patches](https://github.com/durgesh0505/chiggi_morphe_patches) | `github.com` | idle | 15 | 98 |
@@ -78,7 +79,6 @@ Updated: `2026-12-23 00:08 UTC` — **928** repos, **2399** apps, **16130** patc
 | [ihatenodejs/aidans-patches](https://github.com/ihatenodejs/aidans-patches) | `github.com` | active | 16 | 88 |
 | [lokesh-sparrow/loki-patches](https://github.com/lokesh-sparrow/loki-patches) | `github.com` | active | 14 | 87 |
 | [kuntal-devrat/Melo](https://github.com/kuntal-devrat/Melo) | `github.com` | active | 1 | 86 |
-| [RashKash103/sync-up](https://github.com/RashKash103/sync-up) | `github.com` | active | 1 | 86 |
 | [SysAdminDoc/HushTelegram](https://github.com/SysAdminDoc/HushTelegram) | `github.com` | active | 3 | 84 |
 | [ImNoammm/Noams-Morphe-Patches](https://github.com/ImNoammm/Noams-Morphe-Patches) | `github.com` | active | 4 | 82 |
 | [skmedix/Neptune-Patches](https://github.com/skmedix/Neptune-Patches) | `github.com` | active | 1 | 82 |
@@ -97,11 +97,11 @@ Updated: `2026-12-23 00:08 UTC` — **928** repos, **2399** apps, **16130** patc
 | [muhib-karim/Rambler-Bangla](https://github.com/muhib-karim/Rambler-Bangla) | `github.com` | active | 1 | 70 |
 | [ahmedyarub/morphe-patches](https://github.com/ahmedyarub/morphe-patches) | `github.com` | active | 4 | 69 |
 | [RenatoKR/renato-androidtv-patches](https://github.com/RenatoKR/renato-androidtv-patches) | `github.com` | active | 24 | 69 |
+| [ginDoki19/GinArena-patch](https://github.com/ginDoki19/GinArena-patch) | `github.com` | active | 19 | 68 |
 | [RikoDEV/morphed-pl](https://github.com/RikoDEV/morphed-pl) | `github.com` | active | 12 | 68 |
 | [uta-a/linimal](https://github.com/uta-a/linimal) | `github.com` | active | 1 | 67 |
 | [ajstrick81/morphe-androidtv-patches](https://github.com/ajstrick81/morphe-androidtv-patches) | `github.com` | active | 23 | 65 |
 | [chirag127/morphe-patches](https://github.com/chirag127/morphe-patches) | `github.com` | active | 24 | 65 |
-| [ginDoki19/GinArena-patch](https://github.com/ginDoki19/GinArena-patch) | `github.com` | active | 18 | 65 |
 | [arandomhooman/hoomans-morphe-patches](https://github.com/arandomhooman/hoomans-morphe-patches) | `github.com` | active | 44 | 64 |
 | [hyzor/hyzor-morphe-patches](https://github.com/hyzor/hyzor-morphe-patches) | `github.com` | active | 16 | 63 |
 | [XBadFellaX/BadFella-Patches](https://github.com/XBadFellaX/BadFella-Patches) | `github.com` | active | 10 | 63 |
@@ -200,15 +200,16 @@ Updated: `2026-12-23 00:08 UTC` — **928** repos, **2399** apps, **16130** patc
 | [brosssh/morphe-patches](https://github.com/brosssh/morphe-patches) | `github.com` | stale | 5 | 22 |
 | [ComoEstaisAmigos/morphe-patches](https://github.com/ComoEstaisAmigos/morphe-patches) | `github.com` | active | 3 | 22 |
 | [fangkampanat/google-maps-automotive-patches](https://github.com/fangkampanat/google-maps-automotive-patches) | `github.com` | active | 1 | 22 |
+| [hexain99/morphe-patches](https://github.com/hexain99/morphe-patches) | `github.com` | active | 2 | 22 |
 | [kondratjev/morphe-patches](https://github.com/kondratjev/morphe-patches) | `github.com` | active | 10 | 22 |
 | [mjyoke1111/gphotos-ultimate](https://github.com/mjyoke1111/gphotos-ultimate) | `github.com` | active | 1 | 22 |
 | [NotknownnA/KnownnPatches](https://github.com/NotknownnA/KnownnPatches) | `github.com` | active | 6 | 22 |
 | [REP-Julian/Last-Extracted](https://github.com/REP-Julian/Last-Extracted) | `github.com` | active | 3 | 22 |
 | [rlauuzo/bliola-patches](https://github.com/rlauuzo/bliola-patches) | `github.com` | active | 1 | 22 |
 | [aic0d3r/oxbow](https://github.com/aic0d3r/oxbow) | `github.com` | active | 1 | 21 |
-| [hexain99/morphe-patches](https://github.com/hexain99/morphe-patches) | `github.com` | active | 2 | 21 |
 | [nityanantan23/nity-mods](https://github.com/nityanantan23/nity-mods) | `github.com` | active | 2 | 21 |
 | [SakethKanchi/solo-patches](https://github.com/SakethKanchi/solo-patches) | `github.com` | active | 1 | 21 |
+| [tikkamasalla/stremio-morphe-patches](https://github.com/tikkamasalla/stremio-morphe-patches) | `github.com` | active | 2 | 21 |
 | [Hari-sys786/telegram-patches](https://github.com/Hari-sys786/telegram-patches) | `github.com` | stale | 3 | 20 |
 | [MORGANlTE/M-Patches](https://github.com/MORGANlTE/M-Patches) | `github.com` | active | 1 | 20 |
 | [newuser7171/telegram-morphe-patches-](https://github.com/newuser7171/telegram-morphe-patches-) | `github.com` | idle | 3 | 20 |
@@ -220,7 +221,6 @@ Updated: `2026-12-23 00:08 UTC` — **928** repos, **2399** apps, **16130** patc
 | [nawszym/simon-morphe](https://github.com/nawszym/simon-morphe) | `github.com` | active | 2 | 19 |
 | [pigfoot/morphe-patches](https://github.com/pigfoot/morphe-patches) | `github.com` | active | 9 | 19 |
 | [Supperelias2/sbs-morphe-patches](https://github.com/Supperelias2/sbs-morphe-patches) | `github.com` | idle | 1 | 19 |
-| [tikkamasalla/stremio-morphe-patches](https://github.com/tikkamasalla/stremio-morphe-patches) | `github.com` | idle | 2 | 19 |
 | [totto357/mini-games-patches](https://github.com/totto357/mini-games-patches) | `github.com` | active | 3 | 19 |
 | [Troupster/Twitchster](https://github.com/Troupster/Twitchster) | `github.com` | active | 2 | 19 |
 | [umo84/umo84-patches](https://github.com/umo84/umo84-patches) | `github.com` | active | 1 | 19 |
