@@ -19,10 +19,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/0xjohnnyboy/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/0xrjdev/shikify": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -38,10 +34,6 @@
   "github.com/1-felix/jimaku-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/10kx/lustx-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/2738720/morphe-instaprime": {
     "failures": 0,
@@ -83,10 +75,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/6ixfalls/revanced-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/6jarjar6/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -95,17 +83,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/aaayd/waze-custom-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/aak1767/saveinstants": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/aarondeimos/revanced-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/aayy-dev/patches": {
     "failures": 0,
@@ -118,10 +98,6 @@
   "github.com/abdulrahhmann/morphe-frosted-glass": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/abegumbo-ui/gvoice-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/abhis1n/morphe-patches": {
     "failures": 0,
@@ -142,10 +118,6 @@
   "github.com/adderalladmiral/psychonaut-journal-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/adderalladmiral/psychonaut-wiki-journal-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/adiker/reddit-client-patches": {
     "failures": 0,
@@ -175,17 +147,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/afterglow-labs/ytafterglow-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/agentkosticka/jam-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/agrokenga/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/ahmed-elbasyony123/settings-lock-patche": {
     "failures": 0,
@@ -227,10 +191,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/akash-sriram/de-vanced": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/akash-sriram/morphe-google-photos": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -267,37 +227,13 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/alcostrider/soundsync": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/alecblance/android-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/alejandrobellver/pichiwa-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/alexandrel/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/alexnaga/android-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/almewty/my-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/alonresearch/moodle-browser-login-patch": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/altf4g0x/consumer-clarity": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/ameenalasady/ameen-morphe": {
     "failures": 0,
@@ -310,10 +246,6 @@
   "github.com/amfakh/fakh-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/amfakh/fakh-radio-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/amit-0i/myspoti-morphe-patches": {
     "failures": 0,
@@ -351,10 +283,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/andradeatdev/x-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/andrew-0807/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -366,10 +294,6 @@
   "github.com/andronedev/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/andronedev/morphe-portal-patch": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/ang3lo-azevedo/morphe-patches": {
     "failures": 0,
@@ -387,17 +311,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/anto88-svg/yt-music-morphe-pitch-patch": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/anxyis/anxy-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/aorus22/twitter-bookmarker": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/apostolique/apos-morphe-patches": {
     "failures": 0,
@@ -411,10 +327,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/archie9211/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/archivesteak/pinterest-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -422,10 +334,6 @@
   "github.com/archivesteak/quest": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/areteruhiro/haiagaru-morphe": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/arhcos/arhcos-patches": {
     "failures": 0,
@@ -447,17 +355,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/arunpdl/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/ashishsri2018/quickedit-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/asrofficialdev/saiyan007": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/assc0d3r/glyphchemy": {
     "failures": 0,
@@ -519,17 +419,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/ayhamo/ytmusic-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/ayufa/ayufa-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/ayufa/ayufa-patches-jp": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/ayufa/ayufa-youtube-patches": {
     "failures": 0,
@@ -538,10 +430,6 @@
   "github.com/azain47/blackmagic-camera-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/azizpatel786/kayo-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/azkiabenington/es-file-explorer-morphe-patches": {
     "failures": 0,
@@ -554,10 +442,6 @@
   "github.com/azukisensei/aniskip-stremio": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/babyhuehnchen/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/bakausopp/godusopp": {
     "failures": 0,
@@ -582,18 +466,6 @@
   "github.com/basil-as/ru-apps-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/bastlam/trax_patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/batteryplug/maps-ev-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/bdcrusher/tiktok-interaction-addons": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/bdcrusher/ytmusic-lyrics": {
     "failures": 0,
@@ -623,10 +495,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/bennytsai1234/youtube-thread-ripper": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/bensmithgb53/morphe-patchess": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -638,10 +506,6 @@
   "github.com/benzophury/oraimo-health-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/berkelyum9/reddit-nsfw-only": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/bernardo7894/remove-permaban-banner-patch": {
     "failures": 0,
@@ -682,26 +546,6 @@
   "github.com/bitflippr/cobalt-morphe": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/blazeftl/facebook-lite-morphe": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/blazeftl/ftl-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/blazeftl/morphe-portal-patches-new": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/blazko381/luna-tv-device-comp-patch-and-no-lag": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/blelle/blelle-s-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/bluedragon4251/tiktok-patches-for-morphe": {
     "failures": 0,
@@ -751,18 +595,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/bryceaspringfield/morphe": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/bryceaspringfield/morphe-bundles-archive": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/bryceaspringfield/morphe-reddit-keyword-filter": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/brycekrispy9/messages-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -795,10 +627,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/byxuxy88/wallapop-oled-noads-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/byxuxy88/xuxy-browser-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -826,10 +654,6 @@
   "github.com/canic/twitch-morphe-patch": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/cappyt/cappys-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/casketpizza/morphe-waze-system-tts": {
     "failures": 0,
@@ -863,10 +687,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/chaosmanage/mygate-surprise-delivery-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/charlesattend/beeper-morphe-patch": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -899,14 +719,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/cingxcong/morphe.patches.telegram": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/cingxcong/telegram-morphe-patches-": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/ciraolone/morphe-watch-later": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -914,10 +726,6 @@
   "github.com/clascheurduturfu/yt-session-sync": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/claviola/morphe-patches-nl": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/clmentcch/richees": {
     "failures": 0,
@@ -935,17 +743,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/comoestaisamigos/ck-zombies-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/comoestaisamigos/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/contactjayclatty/tracket-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/cosm1c-matcha/hris-apn": {
     "failures": 0,
@@ -958,14 +758,6 @@
   "github.com/crimera/piko": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/crimera/piko-ig-lite": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/crimera/piko-newx": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/crispin-oh/tablet-spoof-patches": {
     "failures": 0,
@@ -999,14 +791,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/dabrogost/infinityplus-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/dabrogost/twitch-proxy-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/dan1eltheman1el/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -1015,14 +799,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/danieleavolio/cinemaniac-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/danieleavolio/column-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/danieleavolio/lovaion-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -1030,10 +806,6 @@
   "github.com/daqot-the-real-one/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/dariodkm/ringconn-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/darkaxt/morphe-patches": {
     "failures": 0,
@@ -1054,10 +826,6 @@
   "github.com/dascarstel/yazio-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/david419kr/niconico-yt-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/davidspivey/walmart-morphe-patches": {
     "failures": 0,
@@ -1091,17 +859,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/dekum69/piko-view-history": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/delroy09/appkiller-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/deltaxsingh/voice-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/desmondndunda/nightwave": {
     "failures": 0,
@@ -1110,10 +870,6 @@
   "github.com/desumax/visual-settings-editor": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/dexnis-dev/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/dh6k/morphe-patches": {
     "failures": 0,
@@ -1135,29 +891,13 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/diogogra/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/docbt/patched-up": {
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/dongmin8350/fmkorea-splash-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/dorfandiysoftware-glitch/ironfox-md3-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/dowjames/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/dr4w/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/drappula/morphe-patches": {
     "failures": 0,
@@ -1170,10 +910,6 @@
   "github.com/drbushytop/relay-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/dreaming-codes/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/drnhzn/supreme-patches": {
     "failures": 0,
@@ -1243,14 +979,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/edbfi/apk-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/edoardo9708/leghefc-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/educal72/educal-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -1263,17 +991,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/electivedev/tiaruebar-patches-vip-fix": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/electroheavenvn/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/electroundead/gboard-voice-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/electroundead/gboardsamsung-gigaam-patches": {
     "failures": 0,
@@ -1294,14 +1014,6 @@
   "github.com/encarnian/gboard-enc-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/enccmp/mn-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/enescevikdogan/liquidmusic": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/entree3k/morning-entree-patches": {
     "failures": 0,
@@ -1335,10 +1047,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/etet100/prime-video-filters-languages-android": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/ethan-manny/spotify-tv-crossfade": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -1346,14 +1054,6 @@
   "github.com/ethanm6/letterboxd-stremio-morphe-patch": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/eweddwg/belkart-pay-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/eyalm2000/tidal-debug-menu": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/ez4rk0/morphe-patches": {
     "failures": 0,
@@ -1370,14 +1070,6 @@
   "github.com/fangkampanat/google-maps-automotive-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/farbener/shuffle-plus-spotify": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/farhanzafarr-9/myzong-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/feixiangdao/letterboxd-stremio-nuvio-morphe-patch": {
     "failures": 0,
@@ -1427,21 +1119,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/fripe070/pixivpatches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/fuku856/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/fuku856/smartlife-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/furkngld/tiktok-lite-patches-for-morphe": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/fyfixcom/fifix": {
     "failures": 0,
@@ -1467,10 +1147,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/fynnaly/test-morphe-patch": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/fyrhtu/morphe-shop-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -1487,21 +1163,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/gggg-unit/projectivy-morphe-patch": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gggg-unit/sdmaid-se-morphe-patch": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/ggyasin/ggyasin-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/ghostknow/morphe-lihkg-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/ghostknow/morphe-patches": {
     "failures": 0,
@@ -1520,128 +1184,16 @@
     "lastOk": "2026-12-25"
   },
   "github.com/gindoki19/ginarena-patch": {
-    "failures": 6,
+    "failures": 7,
     "lastOk": "2026-12-23"
   },
   "github.com/gitgitro/gitro-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/gitlab.com/api/v4": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/dhl0/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/early.egg3707/ee-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/georgewoodall82/eurowag-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/georgewoodall82/songsterr-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/georgewoodall82/sygic-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/georgewoodall82/tomtom-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/imxeren/mix-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/inotia00/aurora-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/inotia00/proguard-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/inotia00/x-shim": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/johninnld/nl-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/kamander700/aryplus-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/kmru/nai64extrapatches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/kmru/nai64patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/lalaggi/morphe-music": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/lockhart07/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/paresh-maheshwari/paresh-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/rokuop/personal-niagara-weather": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/romphe/patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/rudrakshrajpurohit417/rj-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/slyakot/slyakot-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/solo-patches/solo-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/spartan-lab/morphe/waze-custom-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitlab.com/yologurt/patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitmyasm/httpinjectorpatches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gitmyasm/patches-": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/gittermaster/hulu-tv-adblock-patch": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/giuliofreitas/aura-vinland-mobile": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/globberry/morphe-patches": {
     "failures": 0,
@@ -1666,26 +1218,6 @@
   "github.com/gomjirak0803/line-notification-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/goodlight999/taobaolingo": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/graywizard888/enhancify": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/gunhol/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/h19e8p/auto-expand-for-x": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/h19e8p/h19e8p-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/hackingguy/morphe-patches": {
     "failures": 0,
@@ -1743,10 +1275,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/headboy99/headboy-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/heinrich26/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -1754,14 +1282,6 @@
   "github.com/heliofloxz/bestest-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/heliofloxz/heliofloxz-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/heliofloxz/youtube-studio-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/helllord77/media-patches": {
     "failures": 0,
@@ -1783,10 +1303,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/henry10100/fujifilm-app": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/heval99/heval-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -1798,10 +1314,6 @@
   "github.com/hexain99/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/hexberk/vk-im": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/hexclyde/bitchord-morphe-patches": {
     "failures": 0,
@@ -1835,18 +1347,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/hoo-dles/jadx-morphe": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/hoo-dles/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/hoodles/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/hslightsteel/slight-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -1870,10 +1370,6 @@
   "github.com/hxdes08/hxdes08_samsung_notes_patch": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/hxmst/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/hxreborn/hxreborn-tiktok-patches": {
     "failures": 0,
@@ -1919,37 +1415,13 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/igridz/morphe-tower-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/ihatenodejs/aidans-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/ikuradachi/ikura-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/ikuradachi/kagebili": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/ikuradachi/kagecarbit": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/ikuradachi/kageroll": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/ikuradachi/onmitsu": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/ikuradachi/pancake-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/ilikeadofai/vocacolle-morphe-patches": {
     "failures": 0,
@@ -1970,10 +1442,6 @@
   "github.com/immortalzeus/immortalzeus-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/imnoammm/morphe-spotify-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/imnoammm/noams-morphe-patches": {
     "failures": 0,
@@ -1999,17 +1467,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/inxomnyaa/tiktok-tweaks": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/ireetul/bare-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/isofe/cinemana-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/ispacecase/patchweaver": {
     "failures": 0,
@@ -2019,25 +1479,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/isuruhg/fin-tweaks": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/itnaegele/mobile-de-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/itolkien/morphe-universal-captions": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/itolkien/universal-captions": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/itsthejoker/itsthejoker-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/jackblk/morphe-patches": {
     "failures": 0,
@@ -2115,10 +1559,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/jc3901/expedia-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/jcapretta/chessable-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -2155,22 +1595,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/jman-github/awesome-revanced": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/jman-github/patch-bundle-registry": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/jman-github/revanced-patch-bundles": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/jman-github/universal-revanced-manager": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/jmwerk/carbridge-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -2186,10 +1610,6 @@
   "github.com/joelmzj/cyberjoe": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/jofslash/google-health-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/jofslash/morphe-patches": {
     "failures": 0,
@@ -2207,14 +1627,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/johninnl/nl-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/johnneerdael/dutch-applications-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/johnnycyan/waze-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -2224,7 +1636,7 @@
     "lastOk": "2026-12-25"
   },
   "github.com/jonas8274/de-vanced": {
-    "failures": 5,
+    "failures": 6,
     "lastOk": "2026-12-23"
   },
   "github.com/jordanwoodson/lurk-morphe-patches": {
@@ -2238,10 +1650,6 @@
   "github.com/josselinonduty/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/joussflls10/jouss-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/jrddupont/discord-patches": {
     "failures": 0,
@@ -2262,10 +1670,6 @@
   "github.com/just-a-lurker/messenger-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/just-a0user/what-it-should-be": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/jz6/flexboard": {
     "failures": 0,
@@ -2290,10 +1694,6 @@
   "github.com/kabukabu-a11y/force-tv-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/kakazaro/kim-launcher-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/kal-xyz/viber-morphe-patches": {
     "failures": 0,
@@ -2339,10 +1739,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/kero309x/anghamiplus-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/kero309x/kero309x-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -2371,14 +1767,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/kirkland-pickles/gboard-offline-morphe": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/kljjh/flyme-lyrics-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/kolaron/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -2391,29 +1779,13 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/koranoob1/liquid-glass-navigation": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/kryptobolt07/tweakbox-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/kubkain/kubkain-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/kubobeem2/zeta-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/kuchingneko28/ipusnas-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/kun-codes/npci-bhim-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/kuntal-devrat/diskwala-patches": {
     "failures": 0,
@@ -2426,18 +1798,6 @@
   "github.com/kurageno8156-lgtm/tiktok-lite-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/kveld9/brave-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/kveld9/kveld-extra-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/kveld9/kveld-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/kw1j/stremio-morphe-patches": {
     "failures": 0,
@@ -2463,18 +1823,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/lamphung-phuc/nmax-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/latanvillegas/lawnchair-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/latanvillegas/modo-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/lavinhoque33/revanced-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -2482,10 +1830,6 @@
   "github.com/lchanc3/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/ldp924/qqmusic-proxy": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/legendsciber/morphe-patches": {
     "failures": 0,
@@ -2498,26 +1842,6 @@
   "github.com/leoo0x1/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/leverageinventions/gboardcustomization": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/leverageinventions/gboardtweaks": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/likith007/universalcustompatches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/lildanlid1/conduit": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/lildanlid1/cordly": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/limelimes/cbc-patches": {
     "failures": 0,
@@ -2547,10 +1871,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/lockhart07/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/logm1lo/logm1lo-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -2566,14 +1886,6 @@
   "github.com/loody227/masajid-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/lootdev78/morphe-patches-sc": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/lootdev78/psylos-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/lopikss/lopikss-patches": {
     "failures": 0,
@@ -2603,10 +1915,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/luckythecookie/unison-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/luckytoshine/czyeru": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -2627,10 +1935,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/lynx6319/patch-youtube-scroll-block": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/lyyako/realme-link-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -2638,10 +1942,6 @@
   "github.com/m1zir/swiftkey-clipboard-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/m4th1eu/veloce-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/maayan080/venus-patches": {
     "failures": 0,
@@ -2654,10 +1954,6 @@
   "github.com/madushas/morphe-patches-custom": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/madushas/pdb_patch": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/madushas/tele_web_patch": {
     "failures": 0,
@@ -2679,10 +1975,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/manishrdy/honista-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/manishrdy/piko": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -2699,10 +1991,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/markpaul099/gboard-extended-search": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/markpaul099/gboard-gifs-extended": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -2715,17 +2003,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/matthewclso/chrome-morphe": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/matthewriley05/machu-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/maurogamervn/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/mben25/morphe-patches": {
     "failures": 0,
@@ -2734,10 +2014,6 @@
   "github.com/megathelegend/facebook-marketplace": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/menipdf-svg/spotify-patch": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/meridianfresco/morphe-meta-patches": {
     "failures": 0,
@@ -2750,10 +2026,6 @@
   "github.com/mhs11294/educational-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/mian196/gphotos-custom-branding": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/mich-de/openlauncher": {
     "failures": 0,
@@ -2778,10 +2050,6 @@
   "github.com/miguelninja19/miguel-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/miketweaver/friendsturner-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/minecraco/parche-facemoji": {
     "failures": 0,
@@ -2823,10 +2091,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/mod-prod/signal-patch": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/mohamed-b-m/google-phone-enhancement": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -2834,14 +2098,6 @@
   "github.com/mohamedamrnady/anghami-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/mohamedelnaggar00/morphe-patches-tiktok-lite-only": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/mohutttt/yahoo-transit-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/mojirs/morphe-rif-patches": {
     "failures": 0,
@@ -2859,53 +2115,13 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/morpheapp/microg-re": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/morpheapp/morphe-cli": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/morpheapp/morphe-documentation": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/morpheapp/morphe-library": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/morpheapp/morphe-patcher": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/morpheapp/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/morpheapp/morphe-patches-library": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/morpheapp/morphe-patches-template": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/mouchoir/sound-connect-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/mrcool-888/mrcool-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/mridwanfirdaus2603/whatsapp": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/mrraita/karma-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/mrx7014/mrxhalawa-patches": {
     "failures": 0,
@@ -2940,7 +2156,7 @@
     "lastOk": "2026-12-25"
   },
   "github.com/muthu1203-abi/hushgram": {
-    "failures": 0,
+    "failures": 1,
     "lastOk": "2026-12-25"
   },
   "github.com/mvaishak/letterboxd-morphe-patches": {
@@ -2950,10 +2166,6 @@
   "github.com/mwbra130/retro-bowl-college": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/mxkrgt/dbtcoach-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/myvoow/liquidmusic": {
     "failures": 0,
@@ -2991,10 +2203,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/nawszym/sey-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/nawszym/simon-morphe": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -3011,17 +2219,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/nerahikada/asken-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/newuser7171/telegram-morphe-patches-": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/nextstepteam/dnevniknextpatch": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/nezumi-2711/morphe-patches": {
     "failures": 0,
@@ -3083,10 +2283,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/noire342/moon-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/non7043/365score-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -3094,10 +2290,6 @@
   "github.com/nopro200/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/nosini/disable-shorts-repeat": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/notknownna/knownnpatches": {
     "failures": 0,
@@ -3119,21 +2311,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/nullfieldloop/rifpatch": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/nullroute3/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/nullwaypoint/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/nvbangg/builder-for-morphe": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/o0b/morphe-patches": {
     "failures": 0,
@@ -3159,10 +2339,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/oliver-leung/transit-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/omarbrbutovic/merak-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -3175,10 +2351,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/osamudazai666/stremio-skip-intro": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/oscski/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -3187,21 +2359,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/osirisad/ts-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/otonieru/youtube-density-omoda": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/overhypedcat/overhypedcat-twitch-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/oviron/vk-im": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/oyste/morphe-patches": {
     "failures": 0,
@@ -3227,10 +2387,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/paresh-maheshwari/patch-explorer": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/parideboy/macrofactor-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -3239,10 +2395,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/pawix25/pepper-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/pengusto/penguin-gboard": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -3250,46 +2402,6 @@
   "github.com/pengusto/penguin-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/perflite/morphe-patches-mailru": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/perflite/morphe-patches-movielab": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/perflite/morphe-patches-rustore": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/perflite/morphe-patches-rustoretv": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/perflite/morphe-patches-vk-messenger": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/perflite/morphe-patches-vk-video": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/perflite/morphe-patches-vk-video-tv": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/perflite/morphe-patches-yandexmail": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/perflite/morphe-patches-zona": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/perflite/vk-zen": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/phamleduy04/duy-patches": {
     "failures": 0,
@@ -3302,10 +2414,6 @@
   "github.com/pholcroft/reddit-reader-morphe-source": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/pholcroft/uk-tv-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/picarica/my-moprhe-patches": {
     "failures": 0,
@@ -3327,10 +2435,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/pilotkosinus/muellpatch": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/pioniclithium/lithium-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -3342,10 +2446,6 @@
   "github.com/pirrotto/aare-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/pitxyqq/spicetify-israel-theme-mobile": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/pixelpusher247/morphe-patches": {
     "failures": 0,
@@ -3363,10 +2463,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/pmaxhogan/vantage-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/pnam-ng/pnamng-jagat-patchs": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -3382,10 +2478,6 @@
   "github.com/pomee4/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/pomee4/waze-audio-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/prat89/widgetify-patches": {
     "failures": 0,
@@ -3419,14 +2511,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/psyquix/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/puyodead1/sunbird-morphe": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/pyflat-jr/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -3447,10 +2531,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/quetzalcoatl82/funprint-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/quwi26/quwis-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -3459,17 +2539,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/ra1nify/f4t": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/rabehx/rabehx-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/rafaello0/realmelink-plus": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/rafag00/morphe-patches": {
     "failures": 0,
@@ -3482,10 +2554,6 @@
   "github.com/rahul9999xda/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/rahul9999xda/telegram-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/rainbowgravity/firefox-accent-patches": {
     "failures": 0,
@@ -3559,10 +2627,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/rep-julian/lopikss-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/rep-julian/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -3582,10 +2646,6 @@
   "github.com/richomeless/x-swipe-patch": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/rico957/timetree-ads-patch": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/rikodev/morphed-pl": {
     "failures": 0,
@@ -3635,10 +2695,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/riky-dev/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/rimixyz/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -3655,17 +2711,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/rjbiermann/brave-waffle": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/rlauuzo/bliola-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/robfly158-debug/spotify-patch-for-morphe": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/roboroads/morphe-patches": {
     "failures": 0,
@@ -3675,10 +2723,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/romanchukg-cloud/maps-automotive-for-byd-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/rookieenough/de-vanced": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -3687,10 +2731,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/rotor003/lyrics-blur-spotify": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/roundsalmon4/morphe-patches-template": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -3698,14 +2738,6 @@
   "github.com/rov3r/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/rubenaaroncalahorra/gospel-library-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/rufusin/revanced-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/rushiforai/morphe-patches": {
     "failures": 0,
@@ -3719,10 +2751,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/rvzo6/rvzo-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/ryuuseiakira/locket-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -3730,14 +2758,6 @@
   "github.com/ryuuseiakira/w3s-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/ryuya0124/gemini-microg-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/ryuya0124/morphe-x-video-60fps": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/ryykitty/twitch-patched": {
     "failures": 0,
@@ -3799,10 +2819,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/salihefee/moonreader-regional-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/salivo/moje-pmdp-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -3834,10 +2850,6 @@
   "github.com/sashade8-ship-it/dual-vot-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/satwik-miyyapuram/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/saurabh825/morphe-patches": {
     "failures": 0,
@@ -3919,29 +2931,13 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/sevenzip2/books-piko": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/severit/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/sevoni/caves-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/seythegamer/sey-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/sfehhrths/ekispert-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/sfgplay/sfgpatches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/sftsang/sportsnet-patches": {
     "failures": 0,
@@ -3999,21 +2995,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/shuili1013/googlemap-morphe": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/shuili1013/maps-aa-anymode-morphe": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/sillyredsoup/reddit-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/simpledevperson/oto-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/sircoderin/morphe-patches": {
     "failures": 0,
@@ -4055,25 +3039,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/snowyegret23/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/sofianeo1/euthopiar-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/solvo37/vk-video-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/solvo37/vklean": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/sonnytf/patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/soubryan/pinterest-morphed": {
     "failures": 0,
@@ -4091,18 +3059,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/springfurst/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/sqzass/lustx-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/sqzass/patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/srinath1848/nobrokerhood-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -4115,17 +3071,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/stabber14/allmorphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/starkist124/stars-morphe-patch": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/steeepaaaan/pdalife-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/stimfree/fastic-patches": {
     "failures": 0,
@@ -4158,10 +3106,6 @@
   "github.com/sudashiii/servus-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/sudeepcapri/morphe_patch": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/sujaan13/spotify-scroll-lock-patches": {
     "failures": 0,
@@ -4202,10 +3146,6 @@
   "github.com/sylonin/xposed-newx-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/syrupderg/tekelsilen": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/sysadmindoc/hushfacebook": {
     "failures": 0,
@@ -4251,14 +3191,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/tachibana-shin/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/tadikwa/google-clock-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/tahmidsummy/proxy-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -4295,18 +3227,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/thegibbonn/morphe-patches-anilili": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/thejaustin/smartlauncher-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/theodotdot/niagara-left-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/theol-git/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -4314,10 +3234,6 @@
   "github.com/therealcrazyfuy/abeja-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/therealskywarp/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/thesilencer97/custom-patches": {
     "failures": 0,
@@ -4347,14 +3263,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/timbuckrue/nyt-games-vrr-patch": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/timpra/a17": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/timtkdb/archivetune-microg-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -4366,10 +3274,6 @@
   "github.com/titaniumgui/yt-kids-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/tkiethuynh/den-patch": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/tobiaszero/tobiaszero-patches": {
     "failures": 0,
@@ -4407,10 +3311,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/tothanggtvt/morphe-fb-lite": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/totsiaw/proxma-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -4434,14 +3334,6 @@
   "github.com/trimpsuz/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/trivisa-itihasa/uyu": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/troupster/hdgenie": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/troupster/twitchster": {
     "failures": 0,
@@ -4479,10 +3371,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/unknown-1214/ytmusic-artist-filter-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/unkybadtouch/plex-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -4503,17 +3391,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/utsavrajputt/modx-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/v1b3harshal/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/v1rtu0s/morphe-googlemaps-blitzer": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/v1rtu0s/morphe-patches": {
     "failures": 0,
@@ -4539,10 +3419,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/vasconcelos39/instatube": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/venusisjaded/prathxm-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -4559,10 +3435,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/vipinvip/railone-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/vippium/brokenn-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -4571,17 +3443,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/virzak/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/vitataf/mxplayer": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/vitorhubdev/vanta-surf-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/vladon/morphe-patches-navi": {
     "failures": 0,
@@ -4607,10 +3471,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/voznyiarsen/bakalari-morphe": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/vtsalparmar/blinkit-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -4627,14 +3487,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/warleysr/instagram-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/warleysr/reddit-nsfw-blocker": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/warreth/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -4647,10 +3499,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/wchill/anddea-rvx-morphed": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/wchill/patcheddit": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -4658,10 +3506,6 @@
   "github.com/wchill/rvx-morphed": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/weird-aftertaste/quetta-privacy-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/whylegit/kltv-patches": {
     "failures": 0,
@@ -4695,14 +3539,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/wouter075/bol-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/wouter075/buienradar-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/woyken/reolink-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -4714,10 +3550,6 @@
   "github.com/wzse/aapam-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/wzse/morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/x00rb/patchanuku": {
     "failures": 0,
@@ -4755,10 +3587,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/xisrr1/revancify-xisr": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/xittered/xitter-morphe": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -4791,10 +3619,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/yashsehrawatdelete550-dotg/instagram-custom-branding-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/yashwantmandal26/pixelboardy": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -4811,10 +3635,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/yosarso/yosarso-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/youssefnoser/onenote-tablet-morphe": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -4822,22 +3642,6 @@
   "github.com/ysamjo/morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/ysamjo/ysamjo-rtlplus-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/ysamjo/ysamjo-youtubetv-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/ysosrsss/classic-budget-plus-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
-  "github.com/yunaaubot/yuna-calendar-patches": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/yuubinnkyoku/morphe-tver-patch": {
     "failures": 0,
@@ -4859,10 +3663,6 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/zalfafa/piko": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/zanuaimi/unipatches": {
     "failures": 0,
     "lastOk": "2026-12-25"
@@ -4879,17 +3679,9 @@
     "failures": 0,
     "lastOk": "2026-12-25"
   },
-  "github.com/zerobun0/zerobun-morphe-patches": {
-    "failures": 8,
-    "lastOk": ""
-  },
   "github.com/zevrogd/zevropatches": {
     "failures": 0,
     "lastOk": "2026-12-25"
-  },
-  "github.com/zhou13/morphe-tradingview": {
-    "failures": 8,
-    "lastOk": ""
   },
   "github.com/zimza1abim/blue-morphe-patches": {
     "failures": 0,
