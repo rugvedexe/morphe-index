@@ -544,7 +544,6 @@ ggYasin/ggyasin-morphe-patches
 ghostknow/morphe-patches
 ghostknow/morphe-transocks-patches
 giaaaacomo/nifty-patches-selection
-ginDoki19/GinArena-patch
 gittermaster/hulu-tv-adblock-patch
 gogamid/morphed
 gomelbelarus/plusmessenger-morphe-patches

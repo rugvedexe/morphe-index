@@ -82,6 +82,7 @@ fynnaly/test-morphe-patch
 gggg-unit/projectivy-morphe-patch
 gggg-unit/sdmaid-se-morphe-patch
 ghostknow/morphe-lihkg-patches
+ginDoki19/GinArena-patch
 gitlab.com/api/v4
 gitlab.com/dhl0/morphe-patches
 gitlab.com/early.egg3707/ee-morphe-patches
