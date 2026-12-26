@@ -146,6 +146,7 @@ Jman-Github/Universal-ReVanced-Manager
 JoFSlash/google-health-patches
 johninnl/nl-morphe-patches
 johnneerdael/dutch-applications-patches
+Jonas8274/De-Vanced
 Joussflls10/Jouss-Patches
 Just-a0user/what-it-should-be
 kakazaro/kim-launcher-patches

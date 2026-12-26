@@ -168,7 +168,6 @@ JoanComasFdz/baconreader-morphe-patches
 Johannes7k75/gemini-work-profile-patches
 Johnnycyan/waze-morphe-patches
 Joly0/joly0-patches
-Jonas8274/De-Vanced
 Joristdh/Platypatch
 Juankyyy/morphe-patches
 Just-a-lurker/facebook-morphe-patches
