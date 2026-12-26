@@ -668,7 +668,7 @@
     "lastOk": "2026-12-26"
   },
   "github.com/ccloud-admin/gearhead-patches": {
-    "failures": 0,
+    "failures": 1,
     "lastOk": "2026-12-26"
   },
   "github.com/cesbar/zpatches": {
@@ -1631,10 +1631,6 @@
     "failures": 0,
     "lastOk": "2026-12-26"
   },
-  "github.com/jonas8274/de-vanced": {
-    "failures": 8,
-    "lastOk": "2026-12-23"
-  },
   "github.com/jordanwoodson/lurk-morphe-patches": {
     "failures": 0,
     "lastOk": "2026-12-26"
@@ -2152,7 +2148,7 @@
     "lastOk": "2026-12-26"
   },
   "github.com/muthu1203-abi/hushgram": {
-    "failures": 3,
+    "failures": 4,
     "lastOk": "2026-12-25"
   },
   "github.com/mvaishak/letterboxd-morphe-patches": {
